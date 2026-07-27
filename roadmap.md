@@ -129,18 +129,18 @@ This document outlines the detailed journey from the current initial project str
 
 ---
 
-## Phase 6: Manual Prompt Management
+## Phase 6: Manual Prompt Management [COMPLETED]
 
 **Goal**: Store and manage warmup prompts for a project using JSONL for efficient appending.
 
 ### Implementation Steps
-1. **Prompt Persistence**: 
-    - Store prompts in `~/.warmly/projects/<project-name>/prompts.jsonl`.
-    - Use JSONL (JSON Lines) to support easy appending of new prompts without rewriting the entire file.
-2. **CLI Interface**:
-    - `warmly prompt add` (with multiline support)
-    - `warmly prompt list`
-    - `warmly prompt delete <id>` (requires rewriting the `.jsonl` file)
+1. [x] **Prompt Persistence**: 
+    - [x] Store prompts in `~/.warmly/projects/<project-name>/prompts.jsonl`.
+    - [x] Use JSONL (JSON Lines) for easy appending and parsing.
+2. [x] **CLI Interface**:
+    - [x] `warmly prompt add`: Support adding prompts with automatic ID generation.
+    - [x] `warmly prompt list`: List all prompts associated with the active project.
+    - [x] `warmly prompt delete <id>`: Remove a specific prompt by its ID.
 
 ---
 
