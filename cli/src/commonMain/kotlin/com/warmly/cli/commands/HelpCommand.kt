@@ -10,6 +10,7 @@ fun printHelp() {
 
         Commands:
           project        Manage warmup projects
+          skill          Manage project skills (Markdown files)
           (none)         Launch interactive mode
 
         Options:

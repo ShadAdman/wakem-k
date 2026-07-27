@@ -15,8 +15,8 @@ class ProjectManagerImpl : ProjectManager {
     }
     private val projectsDir = "${platform.warmlyDir}/projects"
 
-    override fun createProject(name: String, description: String): Project {
-        val project = Project(id = name, name = name, description = description)
+    override fun createProject(name: String, description: String, sourcePath: String?, skillPath: String?): Project {
+        val project = Project(id = name, name = name, description = description, sourcePath = sourcePath, skillPath = skillPath)
         val projectPath = "$projectsDir/$name/project.json"
         storage.save(projectPath, json.encodeToString(project))
         return project
@@ -43,5 +43,10 @@ class ProjectManagerImpl : ProjectManager {
         } catch (e: Exception) {
             null
         }
+    }
+
+    override fun updateProject(project: Project) {
+        val projectPath = "$projectsDir/${project.name}/project.json"
+        storage.save(projectPath, json.encodeToString(project))
     }
 }

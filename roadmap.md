@@ -104,21 +104,28 @@ This document outlines the detailed journey from the current initial project str
     - [x] `~/.warmly/projects/<project-name>/`: Dedicated directory for each project.
     - [x] `~/.warmly/projects/<project-name>/project.json`: Project metadata and configuration.
 3. [x] **Commands**:
-    - [x] `warmly project create <name>`: Creates project directory and `project.json`.
+    - [x] `warmly project create <name> [sourcePath]`: Creates project directory and `project.json`. Now optionally stores the local source code path for context initialization.
     - [x] `warmly project list`: Lists all projects by scanning the projects directory.
     - [x] `warmly project use <name>`: Updates `activeProjectId` in global `config.json`.
     - [x] `warmly project delete <name>`: Recursively deletes the project directory using Okio.
 
 ---
 
-## Phase 5: Skill Loading
+## Phase 5: Skill Loading [COMPLETED]
 
-**Goal**: Load and validate Markdown-based skill files.
+**Goal**: Load and validate Markdown-based skill files with auto-discovery.
 
 ### Implementation Steps
-1. **Skill Discovery**: Implement logic in the `skills` module to scan directories for `.md` files.
-2. **Content Representation**: Load file content into `Skill` models.
-3. **Project Association**: Allow projects to point to local or external skill paths.
+1. [x] **Skill Discovery**: Implemented logic in the `skills` module to scan directories for `.md` files.
+2. [x] **Content Representation**: Load file content into `Skill` models.
+3. [x] **Project Association & Internal Management**:
+    - [x] Added `skillPath` to `Project` model for manual skill management.
+    - [x] Implemented **Internal Skill Discovery**: Automatically scan for skills in `<sourcePath>/.warmly/skills` if a project source path is provided.
+    - [x] Prioritize internally managed skills over explicit ones when loading by name.
+4. [x] **CLI Subcommands**:
+    - [x] `warmly skill path`: Manage explicit skill directory.
+    - [x] `warmly skill list`: List skills from both explicit and internal project paths.
+    - [x] `warmly skill show <name>`: Display skill content from any discovered path.
 
 ---
 

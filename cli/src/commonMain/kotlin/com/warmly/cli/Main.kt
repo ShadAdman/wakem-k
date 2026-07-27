@@ -1,6 +1,7 @@
 package com.warmly.cli
 
 import com.warmly.cli.commands.handleProjectCommands
+import com.warmly.cli.commands.handleSkillCommands
 import com.warmly.cli.commands.printHelp
 import com.warmly.core.BuildInfo
 
@@ -15,6 +16,7 @@ fun main(args: Array<String>) {
 private fun handleArguments(args: Array<String>) {
     when (val command = args[0]) {
         "project" -> handleProjectCommands(args.drop(1))
+        "skill" -> handleSkillCommands(args.drop(1))
         "--version", "-v" -> {
             println("${BuildInfo.APP_NAME} version ${BuildInfo.VERSION}")
         }
