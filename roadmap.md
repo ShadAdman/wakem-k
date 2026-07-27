@@ -136,10 +136,10 @@ This document outlines the detailed journey from the current initial project str
 
 ## Phase 7: Ollama Runtime Integration
 
-**Goal**: Connect Warmly to the local Ollama instance.
+**Goal**: Connect Warmly to the local Ollama instance using non-blocking Coroutines.
 
 ### Implementation Steps
-1. **Ollama Client**: Implement the `runtime` module using a multiplatform HTTP client (e.g., Ktor).
+1. **Ollama Client**: Implement the `runtime` module using a multiplatform HTTP client (e.g., Ktor) with Coroutine-based asynchronous I/O.
 2. **Health & Metadata**: Fetch available models and Ollama status.
 3. **Model Warmup**: Implement the `/api/generate` or `/api/chat` call with a warmup payload (or just a model load request).
 
@@ -169,12 +169,12 @@ This document outlines the detailed journey from the current initial project str
 
 ## Phase 10: Warmup Orchestration
 
-**Goal**: Execute the warmup plan.
+**Goal**: Execute the warmup plan using Coroutines for concurrency.
 
 ### Implementation Steps
-1. **Warmup Task**: Create a background-friendly task that calls the runtime.
-2. **Progress Reporting**: Use Mosaic to show a progress bar or status during warmup.
-3. **Cancellation**: Support canceling an ongoing warmup.
+1. **Warmup Task**: Create a background-friendly task that calls the runtime. Use `Job` or `Deferred` to manage task lifecycle.
+2. **Progress Reporting**: Use Mosaic and Coroutine `Flow` or state updates to show a progress bar or status during warmup.
+3. **Cancellation**: Support canceling an ongoing warmup by cancelling the associated Coroutine scope.
 
 ---
 
@@ -194,11 +194,11 @@ This document outlines the detailed journey from the current initial project str
 
 ## Phase 12: Background Predictive Warmup
 
-**Goal**: Automatic, non-intrusive warmup.
+**Goal**: Automatic, non-intrusive warmup powered by Coroutine scheduling.
 
 ### Implementation Steps
-1. **Background Mode**: Investigate running Warmly as a daemon or a long-running background process.
-2. **Cooldown Logic**: Prevent redundant warmups within short timeframes.
+1. **Background Mode**: Investigate running Warmly as a daemon or a long-running background process using a persistent Coroutine scope.
+2. **Cooldown Logic**: Prevent redundant warmups within short timeframes using Coroutine timers (`delay`).
 3. **Resource Management**: Check CPU/GPU load before triggering a warmup.
 
 ---
@@ -220,6 +220,7 @@ This document outlines the detailed journey from the current initial project str
 - `core`: Model logic and context aggregation.
 - `project`: File management and CRUD.
 - `prediction`: Rule-based logic verification.
+- **Async Testing**: Use `kotlinx-coroutines-test` (`runTest`) to verify asynchronous logic in `runtime` and `warmup`.
 
 ### Integration Tests
 - `runtime`: Mocked Ollama API responses.

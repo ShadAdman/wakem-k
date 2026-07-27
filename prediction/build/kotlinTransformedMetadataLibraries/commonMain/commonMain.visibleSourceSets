@@ -1,6 +1,0 @@
-module org.jetbrains.kotlin:kotlin-stdlib:2.0.0 => commonMain
-project ::core => nativeMain,commonMain
-project ::runtime => nativeMain,commonMain
-module org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1 => nativeMain,concurrentMain,commonMain
-project ::platform => nativeMain,commonMain
-module org.jetbrains.kotlinx:atomicfu:0.23.1 => nativeMain,commonMain

@@ -1,8 +1,0 @@
-{
-  "buildPath": ":",
-  "projectPath": ":platform",
-  "moduleId": {
-    "groupId": "warmly",
-    "moduleId": "platform"
-  }
-}

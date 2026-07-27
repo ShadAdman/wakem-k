@@ -1,0 +1,19 @@
+*.iml
+.gradle
+build/
+.idea/
+.kotlin/
+
+# Android
+local.properties
+.externalNativeBuild
+.cxx
+captures/
+output.json
+
+# Kotlin
+.kotlin-project-shared-data/
+
+# OS Specific
+.DS_Store
+Thumbs.db
