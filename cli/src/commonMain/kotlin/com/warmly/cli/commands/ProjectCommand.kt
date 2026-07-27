@@ -29,7 +29,9 @@ fun handleProjectCommands(args: List<String>) {
                 println("No projects found.")
             } else {
                 println("Projects:")
-                projects.forEach { println("- ${it.name}") }
+                projects.forEach { project ->
+                    println("- ${project.name}" + (if (project.sourcePath != null) " (${project.sourcePath})" else ""))
+                }
             }
         }
         "use" -> {

@@ -1,5 +1,5 @@
 plugins {
-    kotlin("multiplatform")
+    alias(libs.plugins.kotlin.multiplatform)
 }
 
 kotlin {
@@ -12,6 +12,7 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":core"))
             implementation(project(":storage"))
+            implementation(project(":platform"))
         }
     }
 }

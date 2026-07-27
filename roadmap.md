@@ -111,14 +111,21 @@ This document outlines the detailed journey from the current initial project str
 
 ---
 
-## Phase 5: Skill Loading
+## Phase 5: Skill Loading [COMPLETED]
 
-**Goal**: Load and validate Markdown-based skill files.
+**Goal**: Load and validate Markdown-based skill files with auto-discovery.
 
 ### Implementation Steps
-1. **Skill Discovery**: Implement logic in the `skills` module to scan directories for `.md` files.
-2. **Content Representation**: Load file content into `Skill` models.
-3. **Project Association**: Allow projects to point to local or external skill paths.
+1. [x] **Skill Discovery**: Implemented logic in the `skills` module to scan directories for `.md` files.
+2. [x] **Content Representation**: Load file content into `Skill` models.
+3. [x] **Project Association & Internal Management**:
+    - [x] Added `skillPath` to `Project` model for manual skill management.
+    - [x] Implemented **Internal Skill Discovery**: Automatically scan for skills in `<sourcePath>/.warmly/skills` if a project source path is provided.
+    - [x] Prioritize internally managed skills over explicit ones when loading by name.
+4. [x] **CLI Subcommands**:
+    - [x] `warmly skill path`: Manage explicit skill directory.
+    - [x] `warmly skill list`: List skills from both explicit and internal project paths.
+    - [x] `warmly skill show <name>`: Display skill content from any discovered path.
 
 ---
 
