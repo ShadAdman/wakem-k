@@ -14,6 +14,7 @@ fun printHelp() {
           prompt         Manage project prompts (JSONL storage)
           runtime        Manage local AI runtime (Ollama)
           predict        Predict models to warm up based on context
+          warm           Execute warmup plan for active project
           (none)         Launch interactive mode
 
         Options:

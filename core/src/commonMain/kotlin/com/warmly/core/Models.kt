@@ -53,6 +53,6 @@ data class ModelPrediction(
 data class WarmupPlan(
     val id: String,
     val projectId: String,
-    val skills: List<Skill>,
-    val prompts: List<Prompt>
+    val modelsToLoad: List<String>,
+    val primingPrompts: List<String>
 )

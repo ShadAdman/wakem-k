@@ -1,5 +1,5 @@
 plugins {
-    kotlin("multiplatform")
+    alias(libs.plugins.kotlin.multiplatform)
 }
 
 kotlin {
@@ -15,6 +15,7 @@ kotlin {
             implementation(project(":runtime"))
             implementation(project(":skills"))
             implementation(project(":prompts"))
+            implementation(libs.kotlinx.coroutines.core)
         }
     }
 }

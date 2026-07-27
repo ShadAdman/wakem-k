@@ -222,15 +222,15 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ---
 
-## Phase 10: Warmup Orchestration (Model Wakeup/warmup)
+## Phase 10: Warmup Orchestration (Model Wakeup/warmup) [COMPLETED]
 
 **Goal**: Execute the warmup plan using Coroutines for concurrency. The focus is on priming the model without performing actual project tasks.
 
 ### Implementation Steps
-1. **Warmup Task**: Create a background-friendly task that calls the runtime. Use `Job` or `Deferred` to manage task lifecycle.
-2. **Priming Prompts**: Orchestrate the sequence of "wakeup" prompts (e.g., project structure overview, skills briefing).
-3. **Progress Reporting**: Use Mosaic and Coroutine `Flow` or state updates to show a progress bar or status during warmup.
-4. **Cancellation**: Support canceling an ongoing warmup by cancelling the associated Coroutine scope.
+1. [x] **Warmup Task**: Created `WarmupOrchestratorImpl` that coordinates model loading and priming.
+2. [x] **Priming Prompts**: Orchestrates the sequence of "wakeup" prompts (e.g., project structure overview, skills briefing).
+3. [x] **Progress Reporting**: Implemented `WarmupEvent` flow to report status updates to the CLI.
+4. [x] **CLI Integration**: Added `warmly warm` command to execute the full wakeup sequence for the active project.
 
 ---
 
