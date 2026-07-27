@@ -2,11 +2,11 @@ package com.warmly.runtime
 
 import com.warmly.core.Prompt
 import com.warmly.core.Prediction
+import com.warmly.platform.getPlatform
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.request.*
-import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.json.Json
@@ -15,17 +15,12 @@ import kotlinx.serialization.json.JsonPrimitive
 interface AIRuntime {
     suspend fun checkHealth(): Boolean
     suspend fun listModels(): List<String>
-    /**
-     * Triggers a model load into memory.
-     * @param model The name of the model to warm up.
-     * @param keepAlive How long to keep the model in memory. Use -1 for infinity, 0 to unload.
-     * @param wait If true, waits for the model to be fully loaded before returning.
-     */
     suspend fun warmup(model: String, keepAlive: String = "-1", wait: Boolean = true): Boolean
     suspend fun predict(prompt: Prompt): Prediction
 }
 
 class OllamaRuntime(private val baseUrl: String) : AIRuntime {
+    private val platform = getPlatform()
     private val client = HttpClient {
         install(ContentNegotiation) {
             json(Json { 
@@ -35,37 +30,50 @@ class OllamaRuntime(private val baseUrl: String) : AIRuntime {
     }
 
     override suspend fun checkHealth(): Boolean {
-        return try {
+        // Try HTTP first
+        try {
             val response = client.get("$baseUrl/api/version")
-            response.status == HttpStatusCode.OK
+            if (response.status == HttpStatusCode.OK) return true
         } catch (e: Exception) {
-            false
+            // Fallback to CLI
+            val result = platform.executeCommand("ollama --version")
+            return result?.contains("ollama version") == true
         }
+        return false
     }
 
     override suspend fun listModels(): List<String> {
-        return try {
+        // Try HTTP first
+        try {
             val response = client.get("$baseUrl/api/tags")
             if (response.status == HttpStatusCode.OK) {
                 val tags: OllamaTags = response.body()
-                tags.models.map { it.name }
-            } else {
-                emptyList()
+                return tags.models.map { it.name }
             }
         } catch (e: Exception) {
-            emptyList()
+            // Fallback to CLI
+            val result = platform.executeCommand("ollama list")
+            if (result != null) {
+                // Parse ollama list output (skip header, take first column)
+                return result.lines()
+                    .drop(1)
+                    .filter { it.isNotBlank() }
+                    .map { it.split(" ").first() }
+            }
         }
+        return emptyList()
     }
 
     override suspend fun warmup(model: String, keepAlive: String, wait: Boolean): Boolean {
-        return try {
+        // Try HTTP first
+        try {
             val keepAliveValue = try {
                 JsonPrimitive(keepAlive.toInt())
             } catch (e: Exception) {
                 JsonPrimitive(keepAlive)
             }
 
-            val request = OllamaGenerateRequest(
+            val requestBody = OllamaGenerateRequest(
                 model = model, 
                 prompt = "", 
                 stream = false, 
@@ -75,24 +83,25 @@ class OllamaRuntime(private val baseUrl: String) : AIRuntime {
             if (wait) {
                 val response = client.post("$baseUrl/api/generate") {
                     contentType(ContentType.Application.Json)
-                    setBody(request)
+                    setBody(requestBody)
                 }
-                response.status == HttpStatusCode.OK
+                if (response.status == HttpStatusCode.OK) return true
             } else {
-                // Fire and forget: trigger the load but don't wait for completion.
-                // We use preparePost to start the request but don't read the body.
                 client.preparePost("$baseUrl/api/generate") {
                     contentType(ContentType.Application.Json)
-                    setBody(request)
+                    setBody(requestBody)
                 }.execute {
-                    // Just reaching here means the request was sent.
-                    it.status == HttpStatusCode.OK
+                    return@execute it.status == HttpStatusCode.OK
                 }
-                true
+                return true
             }
         } catch (e: Exception) {
-            false
+            // Fallback to CLI: ollama run <model> "" (triggers load)
+            // Note: keep_alive and wait aren't easily supported via simple CLI strings
+            val result = platform.executeCommand("ollama run $model \"\"")
+            return result != null
         }
+        return false
     }
 
     override suspend fun predict(prompt: Prompt): Prediction {

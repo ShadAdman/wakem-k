@@ -1,8 +1,7 @@
 package com.warmly.platform
 
-import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.toKString
-import platform.posix.getenv
+import kotlinx.cinterop.*
+import platform.posix.*
 
 @OptIn(ExperimentalForeignApi::class)
 actual fun getPlatform(): Platform = object : Platform {
@@ -11,5 +10,22 @@ actual fun getPlatform(): Platform = object : Platform {
     override val warmlyDir: String by lazy {
         val home = getenv("USERPROFILE")?.toKString() ?: ""
         "$home\\.warmly"
+    }
+
+    override fun executeCommand(command: String): String? {
+        // Use _popen and _pclose on Windows
+        val fp = _popen(command, "r") ?: return null
+        val buffer = ByteArray(1024)
+        val result = StringBuilder()
+        
+        try {
+            while (true) {
+                val line = fgets(buffer.refTo(0), buffer.size, fp) ?: break
+                result.append(line.toKString())
+            }
+        } finally {
+            _pclose(fp)
+        }
+        return result.toString()
     }
 }

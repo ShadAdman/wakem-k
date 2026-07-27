@@ -170,6 +170,16 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 - [x] **Runtime Interface**: Refined the `AIRuntime` interface in the `runtime` module to support common AI operations (health check, list available models, trigger warmup).
 - [x] **CLI Configuration**: Added `warmly project config-runtime <models>` to manage project-specific AI settings.
 
+### Subphase 7.2: Ollama Runtime Implementation [COMPLETED]
+- [x] **Integration Logic**: Implemented `OllamaRuntime` using the local Ollama HTTP API with Ktor.
+- [x] **CLI Fallback**: Implemented automatic fallback to the `ollama` CLI (e.g., `ollama list`, `ollama run`) if the HTTP server is unreachable.
+- [x] **Configurable URL**: Added `ollamaUrl` to global `config.json` to allow custom addresses/ports.
+- [x] **Functionality**:
+    - [x] Connectivity check via `/api/version` (HTTP) or `ollama --version` (CLI).
+    - [x] Model listing via `/api/tags` (HTTP) or `ollama list` (CLI).
+    - [x] Predictive warmup via `/api/generate` (HTTP) or `ollama run` (CLI).
+- [x] **CLI Commands**: Added `warmly runtime status|models|warmup|config-url`.
+
 ### Subphase 7.3: Warmup Logic (Model Loading) [COMPLETED]
 - [x] **Predictive Loading**: Implemented specific calls to `/api/generate` with `keep_alive` parameter. Added support for "fire-and-forget" loading (`--no-wait`) to trigger VRAM allocation without blocking the CLI.
 - [x] **Async Execution**: All runtime interactions use Kotlin Coroutines (`suspend` functions) and the non-blocking Ktor HTTP client.
