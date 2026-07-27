@@ -1,0 +1,60 @@
+package com.warmly.cli.commands
+
+import com.warmly.config.ConfigServiceImpl
+import com.warmly.project.ProjectManagerImpl
+
+fun handleProjectCommands(args: List<String>) {
+    if (args.isEmpty()) {
+        println("Usage: warmly project [create|list|use|delete]")
+        return
+    }
+
+    val projectManager = ProjectManagerImpl()
+    val configService = ConfigServiceImpl()
+
+    when (val subCommand = args[0]) {
+        "create" -> {
+            if (args.size < 2) {
+                println("Usage: warmly project create <name>")
+                return
+            }
+            val name = args[1]
+            projectManager.createProject(name)
+            println("Project '$name' created.")
+        }
+        "list" -> {
+            val projects = projectManager.listProjects()
+            if (projects.isEmpty()) {
+                println("No projects found.")
+            } else {
+                println("Projects:")
+                projects.forEach { println("- ${it.name}") }
+            }
+        }
+        "use" -> {
+            if (args.size < 2) {
+                println("Usage: warmly project use <name>")
+                return
+            }
+            val name = args[1]
+            val project = projectManager.getProject(name)
+            if (project != null) {
+                val config = configService.getConfig().copy(activeProjectId = name)
+                configService.saveConfig(config)
+                println("Now using project '$name'.")
+            } else {
+                println("Project '$name' not found.")
+            }
+        }
+        "delete" -> {
+            if (args.size < 2) {
+                println("Usage: warmly project delete <name>")
+                return
+            }
+            val name = args[1]
+            projectManager.deleteProject(name)
+            println("Project '$name' deleted.")
+        }
+        else -> println("Unknown project subcommand: $subCommand")
+    }
+}

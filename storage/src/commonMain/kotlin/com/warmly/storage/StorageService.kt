@@ -5,6 +5,8 @@ interface StorageService {
     fun load(path: String): String?
     fun delete(path: String)
     fun exists(path: String): Boolean
+    fun list(path: String): List<String>
+    fun deleteDirectory(path: String)
 }
 
 expect fun getStorageService(): StorageService

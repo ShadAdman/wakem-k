@@ -31,6 +31,16 @@ class FileStorageService : StorageService {
     override fun exists(path: String): Boolean {
         return FileSystem.SYSTEM.exists(path.toPath())
     }
+
+    override fun list(path: String): List<String> {
+        val okioPath = path.toPath()
+        if (!FileSystem.SYSTEM.exists(okioPath)) return emptyList()
+        return FileSystem.SYSTEM.list(okioPath).map { it.toString() }
+    }
+
+    override fun deleteDirectory(path: String) {
+        FileSystem.SYSTEM.deleteRecursively(path.toPath())
+    }
 }
 
 actual fun getStorageService(): StorageService = FileStorageService()

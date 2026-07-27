@@ -1,11 +1,15 @@
 package com.warmly.core
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Project(
     val id: String,
     val name: String,
-    val path: String
+    val description: String = ""
 )
 
+@Serializable
 data class Skill(
     val id: String,
     val name: String,
@@ -13,11 +17,14 @@ data class Skill(
     val content: String
 )
 
+@Serializable
 data class Prompt(
     val id: String,
-    val text: String
+    val text: String,
+    val timestamp: Long = 0L
 )
 
+@Serializable
 data class Prediction(
     val id: String,
     val promptId: String,
@@ -25,6 +32,7 @@ data class Prediction(
     val timestamp: Long
 )
 
+@Serializable
 data class WarmupPlan(
     val id: String,
     val projectId: String,
