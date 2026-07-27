@@ -9,7 +9,7 @@ fun printHelp() {
         Usage: warmly [command] [options]
 
         Commands:
-          project        Manage warmup projects (CRUD, config-runtime)
+          project        Manage projects (CRUD, config-runtime, context)
           skill          Manage project skills (Markdown files)
           prompt         Manage project prompts (JSONL storage)
           runtime        Manage local AI runtime (Ollama)

@@ -1,16 +1,24 @@
 package com.warmly.cli.commands
 
 import com.warmly.config.ConfigServiceImpl
+import com.warmly.core.ProjectContext
 import com.warmly.project.ProjectManagerImpl
+import com.warmly.prompts.PromptManagerImpl
+import com.warmly.skills.SkillLoaderImpl
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 fun handleProjectCommands(args: List<String>) {
     if (args.isEmpty()) {
-        println("Usage: warmly project [create|list|use|delete|config-runtime]")
+        println("Usage: warmly project [create|list|use|delete|config-runtime|context]")
         return
     }
 
     val projectManager = ProjectManagerImpl()
     val configService = ConfigServiceImpl()
+    val skillLoader = SkillLoaderImpl()
+    val promptManager = PromptManagerImpl()
 
     when (val subCommand = args[0]) {
         "create" -> {
@@ -81,6 +89,32 @@ fun handleProjectCommands(args: List<String>) {
             val updatedProject = project.copy(targetModels = models)
             projectManager.updateProject(updatedProject)
             println("Target models updated for project '$projectName'.")
+        }
+        "context" -> {
+            val config = configService.getConfig()
+            val projectName = config.activeProjectId
+            if (projectName == null) {
+                println("Error: No active project selected.")
+                return
+            }
+            val project = projectManager.getProject(projectName)
+            if (project == null) {
+                println("Error: Project '$projectName' not found.")
+                return
+            }
+
+            val skills = skillLoader.listSkills(project)
+            val prompts = promptManager.listPrompts(project)
+            
+            val context = ProjectContext(
+                project = project,
+                skills = skills,
+                prompts = prompts
+            )
+
+            println("--- Project Context: ${project.name} ---")
+            val json = Json { prettyPrint = true }
+            println(json.encodeToString(context))
         }
         else -> println("Unknown project subcommand: $subCommand")
     }

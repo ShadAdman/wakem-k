@@ -194,13 +194,17 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ---
 
-## Phase 8: Project Context Aggregation
+## Phase 8: Project Context Aggregation [COMPLETED]
 
 **Goal**: Combine configuration, skills, and prompts into a single data structure.
 
 ### Implementation Steps
-1. **Context Builder**: Create a service in `core` that aggregates all project data.
-2. **Input for Prediction**: Ensure this context is serializable/passable to the prediction engine.
+1. [x] **Context Builder**: Created `ProjectContext` data class in `core`.
+2. [x] **Aggregation Logic**: Implemented in `ProjectCommand` (to be refactored into a dedicated service later) to gather:
+    - [x] Project metadata and runtime configuration.
+    - [x] Discovered skills (from both explicit and internal paths).
+    - [x] Manual prompts from JSONL storage.
+3. [x] **Verification**: Added `warmly project context` command to display the unified data structure in JSON format.
 
 ---
 
