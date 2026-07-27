@@ -34,6 +34,10 @@ jobs:
           java-version: '21'
           cache: 'gradle'
 
+      - name: Install dependencies (Linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+
       - name: Build with Gradle
         run: ./gradlew :cli:linkReleaseExecutable${{ matrix.target }}
 
