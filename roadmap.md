@@ -19,30 +19,31 @@ This document outlines the detailed journey from the current initial project str
 ### Known Limitations
 - The application currently does not compile due to the missing CLI entry point.
 - Mosaic is included in dependencies but not yet integrated into the runtime lifecycle.
+   here is a full documentation of mosaic:
+  https://jakewharton.github.io/mosaic/docs/0.x/
 - No persistence layer implemented.
 - No CLI argument parsing logic.
 
 ---
 
-## Phase 1: Working CLI and Native Terminal Execution
+## Phase 1: Working CLI and Native Terminal Execution [COMPLETED]
 
 **Goal**: Achieve a working `warmly --version` command as a native executable running in a real terminal.
 
 ### Prerequisites
-- Fix `cli` module configuration.
-- Choose a versioning strategy.
+- [x] Fix `cli` module configuration.
+- [x] Choose a versioning strategy.
 
 ### Implementation Steps
-1. **CLI Entry Point**: Create `src/nativeMain/kotlin/com/warmly/cli/Main.kt` with a `main` function.
-2. **Version Management**:
-    - Define the version in `gradle.properties` or a central build file.
-    - Generate a `BuildKonfig` or simple generated source file to expose the version to the code.
-3. **Argument Parsing**:
-    - Implement basic parsing for `--version` and `--help`.
-    - Support unknown command detection.
-4. **Native Executable Build**:
-    - Verify `linkDebugExecutable` and `linkReleaseExecutable` tasks for all targets.
-    - Standardize output locations (e.g., `build/bin/native/debugExecutable/warmly`).
+1. [x] **CLI Entry Point**: Create `src/commonMain/kotlin/com/warmly/cli/Main.kt` with a `main` function handling arguments.
+2. [x] **Version Management**:
+    - [x] Created `core/src/commonMain/kotlin/com/warmly/core/BuildInfo.kt` as a single source of truth for VERSION and APP_NAME.
+3. [x] **Argument Parsing**:
+    - [x] Implemented basic parsing for `--version` and `--help`.
+    - [x] Support unknown command detection.
+4. [x] **Native Executable Build**:
+    - [x] Verified `linkDebugExecutableLinuxX64` task.
+    - [x] Standardized output locations: `cli/build/bin/linuxX64/debugExecutable/warmly.kexe`.
 
 ### Direct Terminal Execution Workflow
 - **Development Command**: Create a helper script (e.g., `./warmly-dev`) or a custom Gradle task to build and then print the path to the executable.
