@@ -1,0 +1,257 @@
+# Warmly Implementation Roadmap
+
+This document outlines the detailed journey from the current initial project structure to a fully functional Predictive AI Warmup CLI application.
+
+---
+
+## 1. Current State Assessment
+
+### Existing Infrastructure
+- **Module Structure**: 12 modules defined in `settings.gradle.kts` (`cli`, `core`, `project`, `runtime`, `skills`, `prompts`, `prediction`, `warmup`, `storage`, `terminal`, `platform`, `config`).
+- **Build System**: Kotlin Multiplatform (KMP) configured for Native targets: `macosArm64`, `macosX64`, `linuxX64`, `mingwX64`.
+- **Core Models**: Basic domain models (`Project`, `Skill`, `Prompt`, `Prediction`, `WarmupPlan`) exist in `core`.
+- **Placeholder Logic**: 
+    - `ProjectManager` interface in `project`.
+    - `AIRuntime` interface and `OllamaRuntime` placeholder in `runtime`.
+- **CLI State**: `cli` module is configured for an executable with entry point `com.warmly.cli.main`, but contains no source code yet.
+- **Documentation**: `warmly.md` defines the architectural vision.
+
+### Known Limitations
+- The application currently does not compile due to the missing CLI entry point.
+- Mosaic is included in dependencies but not yet integrated into the runtime lifecycle.
+- No persistence layer implemented.
+- No CLI argument parsing logic.
+
+---
+
+## Phase 1: Working CLI and Native Terminal Execution
+
+**Goal**: Achieve a working `warmly --version` command as a native executable running in a real terminal.
+
+### Prerequisites
+- Fix `cli` module configuration.
+- Choose a versioning strategy.
+
+### Implementation Steps
+1. **CLI Entry Point**: Create `src/nativeMain/kotlin/com/warmly/cli/Main.kt` with a `main` function.
+2. **Version Management**:
+    - Define the version in `gradle.properties` or a central build file.
+    - Generate a `BuildKonfig` or simple generated source file to expose the version to the code.
+3. **Argument Parsing**:
+    - Implement basic parsing for `--version` and `--help`.
+    - Support unknown command detection.
+4. **Native Executable Build**:
+    - Verify `linkDebugExecutable` and `linkReleaseExecutable` tasks for all targets.
+    - Standardize output locations (e.g., `build/bin/native/debugExecutable/warmly`).
+
+### Direct Terminal Execution Workflow
+- **Development Command**: Create a helper script (e.g., `./warmly-dev`) or a custom Gradle task to build and then print the path to the executable.
+- **TTY Verification**: Implement a check to ensure the process is running in a real TTY before initializing any Mosaic components (for future phases).
+
+### Acceptance Criteria
+- Running `warmly --version` in macOS/Linux/Windows terminal returns the correct version string.
+- Command-line help prints correctly.
+- Exit codes are `0` for success and non-zero for unknown commands.
+
+---
+
+## Phase 2: Mosaic Terminal Foundation
+
+**Goal**: Establish the lifecycle for interactive and non-interactive UI.
+
+### Implementation Steps
+1. **Mosaic Integration**: Wire up `com.jakewharton.mosaic:mosaic-runtime` in the `terminal` and `cli` modules.
+2. **Lifecycle Management**:
+    - Distinguish between "static" commands (`--version`) and "interactive" commands (main UI).
+    - Ensure Mosaic only starts for interactive contexts.
+3. **Graceful Shutdown**: Implement signal handling (Ctrl+C) and terminal cleanup to prevent leaving the terminal in a broken state.
+
+### Acceptance Criteria
+- `warmly` (no args) launches a placeholder Mosaic screen.
+- Ctrl+C exits cleanly and restores the terminal cursor/state.
+
+---
+
+## Phase 3: Global Configuration
+
+**Goal**: Implement persistent global settings for Warmly using a local file-based strategy.
+
+### Implementation Steps
+1. **Config Directory**: Define platform-specific paths (e.g., `~/.warmly` on Unix).
+2. **Settings Format**: Implement JSON serialization for global configuration.
+3. **Primary Files**:
+    - `~/.warmly/config.json`: Global settings and active project ID.
+4. **Abstraction**: Ensure the `storage` module provides an interface that hides the file-system details from the rest of the application.
+
+---
+
+## Phase 4: Project Lifecycle Management
+
+**Goal**: Enable users to manage multiple AI warmup projects with file-based persistence.
+
+### Implementation Steps
+1. **Project CRUD**: Implement `ProjectManager` in the `project` module.
+2. **Filesystem Layout**:
+    - `~/.warmly/projects/<project-name>/`: Dedicated directory for each project.
+    - `~/.warmly/projects/<project-name>/project.json`: Project metadata and configuration.
+3. **Commands**:
+    - `warmly project create <name>`
+    - `warmly project list`
+    - `warmly project use <name>`
+    - `warmly project delete <name>` (must recursively delete the project directory)
+
+---
+
+## Phase 5: Skill Loading
+
+**Goal**: Load and validate Markdown-based skill files.
+
+### Implementation Steps
+1. **Skill Discovery**: Implement logic in the `skills` module to scan directories for `.md` files.
+2. **Content Representation**: Load file content into `Skill` models.
+3. **Project Association**: Allow projects to point to local or external skill paths.
+
+---
+
+## Phase 6: Manual Prompt Management
+
+**Goal**: Store and manage warmup prompts for a project using JSONL for efficient appending.
+
+### Implementation Steps
+1. **Prompt Persistence**: 
+    - Store prompts in `~/.warmly/projects/<project-name>/prompts.jsonl`.
+    - Use JSONL (JSON Lines) to support easy appending of new prompts without rewriting the entire file.
+2. **CLI Interface**:
+    - `warmly prompt add` (with multiline support)
+    - `warmly prompt list`
+    - `warmly prompt delete <id>` (requires rewriting the `.jsonl` file)
+
+---
+
+## Phase 7: Ollama Runtime Integration
+
+**Goal**: Connect Warmly to the local Ollama instance.
+
+### Implementation Steps
+1. **Ollama Client**: Implement the `runtime` module using a multiplatform HTTP client (e.g., Ktor).
+2. **Health & Metadata**: Fetch available models and Ollama status.
+3. **Model Warmup**: Implement the `/api/generate` or `/api/chat` call with a warmup payload (or just a model load request).
+
+---
+
+## Phase 8: Project Context Aggregation
+
+**Goal**: Combine configuration, skills, and prompts into a single data structure.
+
+### Implementation Steps
+1. **Context Builder**: Create a service in `core` that aggregates all project data.
+2. **Input for Prediction**: Ensure this context is serializable/passable to the prediction engine.
+
+---
+
+## Phase 9: Initial Prediction Engine
+
+**Goal**: Predict the most likely model to warm up based on context.
+
+### Implementation Steps
+1. **Rule-based Logic**: 
+    - Most frequent model used.
+    - Model affinity based on skill keywords (e.g., "Kotlin" -> "qwen2.5-coder").
+2. **Prediction Rationale**: Expose the "why" behind a prediction for the UI.
+
+---
+
+## Phase 10: Warmup Orchestration
+
+**Goal**: Execute the warmup plan.
+
+### Implementation Steps
+1. **Warmup Task**: Create a background-friendly task that calls the runtime.
+2. **Progress Reporting**: Use Mosaic to show a progress bar or status during warmup.
+3. **Cancellation**: Support canceling an ongoing warmup.
+
+---
+
+## Phase 11: Main Interactive Mosaic UI
+
+**Goal**: A polished, "dashboard" style interface for Warmly.
+
+### Implementation Steps
+1. **Layout Design**:
+    - Header with version and status.
+    - Current project and model info.
+    - Prediction results.
+    - Action menu (Warm, Prompts, Skills, Settings).
+2. **Interactive Components**: Navigation between different views (Project list, Prompt editor).
+
+---
+
+## Phase 12: Background Predictive Warmup
+
+**Goal**: Automatic, non-intrusive warmup.
+
+### Implementation Steps
+1. **Background Mode**: Investigate running Warmly as a daemon or a long-running background process.
+2. **Cooldown Logic**: Prevent redundant warmups within short timeframes.
+3. **Resource Management**: Check CPU/GPU load before triggering a warmup.
+
+---
+
+## Phase 13: Platform Integration & Installation
+
+**Goal**: Make Warmly a first-class citizen on every OS.
+
+### Implementation Steps
+1. **PATH Integration**: Script to add `~/.local/bin` to PATH.
+2. **Native Interop**: Use C-interop if needed for better TTY control or backgrounding.
+3. **System Service**: (Optional) Provide systemd/Launchd templates.
+
+---
+
+## Phase 14: Testing Strategy
+
+### Unit Tests
+- `core`: Model logic and context aggregation.
+- `project`: File management and CRUD.
+- `prediction`: Rule-based logic verification.
+
+### Integration Tests
+- `runtime`: Mocked Ollama API responses.
+- `storage`: Persistence verification for `config.json`, `project.json`, and `prompts.jsonl`.
+- **Abstraction Test**: Verify that the domain logic remains independent of the file-based storage implementation.
+
+### Manual Verification
+- Mosaic rendering in different terminal emulators (iTerm2, GNOME Terminal, CMD.exe).
+
+---
+
+## Phase 15: Release and Distribution
+
+**Goal**: Distribute signed, platform-specific binaries.
+
+### Implementation Steps
+1. **CI/CD Pipeline**: GitHub Actions to build macOS, Linux, and Windows binaries.
+2. **Artifact Packaging**: Zip/Tarballs with checksums.
+3. **Documentation**: Clear installation and usage guide in `README.md`.
+
+---
+
+## Storage Strategy & Evolution
+
+### Initial Implementation: Local File-Based
+- **Root**: `~/.warmly/`
+- **Global**: `config.json`
+- **Projects**: `projects/<project-name>/project.json`
+- **Prompts**: `projects/<project-name>/prompts.jsonl`
+- **Skills**: Remainder as `.md` files on the filesystem; only paths are stored in project config.
+- **Format**: JSON for metadata, JSONL for append-heavy data (prompts).
+- **No Database**: Realm or other embedded databases are strictly avoided in early phases to keep the binary small and the data human-readable.
+
+### Future Evolution
+- **SQLite**: Consider migrating to SQLite if prediction history, complex analytics, or advanced querying becomes a requirement.
+- **Migration**: The storage layer must be abstracted to allow for a seamless transition from files to a database if needed.
+
+---
+
+## Mapping to `warmly.md`
+This roadmap aligns with the architecture and vision defined in `warmly.md`. It respects the constraints of local-first, manual prompts, and rule-based prediction for the initial version.
