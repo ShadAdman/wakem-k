@@ -1,0 +1,8 @@
+{
+  "buildPath": ":",
+  "projectPath": ":storage",
+  "moduleId": {
+    "groupId": "warmly",
+    "moduleId": "storage"
+  }
+}

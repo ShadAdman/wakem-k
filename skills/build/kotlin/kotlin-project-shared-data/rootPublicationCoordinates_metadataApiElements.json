@@ -1,0 +1,8 @@
+{
+  "buildPath": ":",
+  "projectPath": ":skills",
+  "moduleId": {
+    "groupId": "warmly",
+    "moduleId": "skills"
+  }
+}

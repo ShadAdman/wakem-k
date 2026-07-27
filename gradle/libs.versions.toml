@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.0.0"
+kotlin = "2.4.10"
 mosaic = "0.18.0"
 coroutines = "1.8.1"
 okio = "3.9.0"
@@ -11,3 +11,4 @@ okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

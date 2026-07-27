@@ -1,0 +1,8 @@
+{
+  "buildPath": ":",
+  "projectPath": ":prompts",
+  "moduleId": {
+    "groupId": "warmly",
+    "moduleId": "prompts"
+  }
+}

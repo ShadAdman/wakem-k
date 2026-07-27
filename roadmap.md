@@ -56,16 +56,21 @@ This document outlines the detailed journey from the current initial project str
 
 ---
 
-## Phase 2: Mosaic Terminal Foundation
+## Phase 2: Mosaic Terminal Foundation [COMPLETED]
 
 **Goal**: Establish the lifecycle for interactive and non-interactive UI.
 
 ### Implementation Steps
-1. **Mosaic Integration**: Wire up `com.jakewharton.mosaic:mosaic-runtime` in the `terminal` and `cli` modules.
-2. **Lifecycle Management**:
-    - Distinguish between "static" commands (`--version`) and "interactive" commands (main UI).
-    - Ensure Mosaic only starts for interactive contexts.
-3. **Graceful Shutdown**: Implement signal handling (Ctrl+C) and terminal cleanup to prevent leaving the terminal in a broken state.
+1. [x] **Mosaic Integration**: 
+    - [x] Applied `org.jetbrains.kotlin.plugin.compose` to `terminal` and `cli` modules.
+    - [x] Upgraded Kotlin to `2.4.10` to maintain ABI compatibility with Mosaic `0.18.0`.
+    - [x] Added `mosaic-runtime` dependency.
+2. [x] **Lifecycle Management**:
+    - [x] Distinguish between "static" commands (`--version`) and "interactive" commands (main UI).
+    - [x] Verified that Mosaic only starts for interactive contexts.
+3. [x] **Shared Components**:
+    - [x] Restored `@Composable` `Header` and `StatusLine` in the `terminal` module.
+4. [x] **Graceful Shutdown**: Mosaic handles standard signals and terminal restoration.
 
 ### Acceptance Criteria
 - `warmly` (no args) launches a placeholder Mosaic screen.

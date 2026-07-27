@@ -1,14 +1,14 @@
 package com.warmly.terminal
 
-// import androidx.compose.runtime.Composable
-// import com.jakewharton.mosaic.text.Text
+import androidx.compose.runtime.Composable
+import com.jakewharton.mosaic.ui.Text
 
-// @Composable
+@Composable
 fun Header(title: String) {
-    println("=== $title ===")
+    Text("=== $title ===")
 }
 
-// @Composable
+@Composable
 fun StatusLine(message: String) {
-    println("Status: $message")
+    Text("Status: $message")
 }

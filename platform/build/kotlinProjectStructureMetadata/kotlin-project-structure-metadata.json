@@ -43,7 +43,6 @@
           "nativeMain"
         ],
         "moduleDependency": [
-          "org.jetbrains.kotlin:kotlin-stdlib",
           "warmly:core"
         ],
         "sourceSetCInteropMetadataDirectory": "appleMain-cinterop",
@@ -54,7 +53,6 @@
         "name": "commonMain",
         "dependsOn": [],
         "moduleDependency": [
-          "org.jetbrains.kotlin:kotlin-stdlib",
           "warmly:core"
         ],
         "sourceSetCInteropMetadataDirectory": "commonMain-cinterop",
@@ -66,7 +64,6 @@
           "appleMain"
         ],
         "moduleDependency": [
-          "org.jetbrains.kotlin:kotlin-stdlib",
           "warmly:core"
         ],
         "sourceSetCInteropMetadataDirectory": "macosMain-cinterop",
@@ -79,7 +76,6 @@
           "commonMain"
         ],
         "moduleDependency": [
-          "org.jetbrains.kotlin:kotlin-stdlib",
           "warmly:core"
         ],
         "sourceSetCInteropMetadataDirectory": "nativeMain-cinterop",

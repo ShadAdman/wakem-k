@@ -43,7 +43,6 @@
           "nativeMain"
         ],
         "moduleDependency": [
-          "org.jetbrains.kotlin:kotlin-stdlib",
           "warmly:core",
           "warmly:platform",
           "com.squareup.okio:okio"
@@ -56,7 +55,6 @@
         "name": "commonMain",
         "dependsOn": [],
         "moduleDependency": [
-          "org.jetbrains.kotlin:kotlin-stdlib",
           "warmly:core",
           "warmly:platform",
           "com.squareup.okio:okio"
@@ -70,7 +68,6 @@
           "appleMain"
         ],
         "moduleDependency": [
-          "org.jetbrains.kotlin:kotlin-stdlib",
           "warmly:core",
           "warmly:platform",
           "com.squareup.okio:okio"
@@ -85,7 +82,6 @@
           "commonMain"
         ],
         "moduleDependency": [
-          "org.jetbrains.kotlin:kotlin-stdlib",
           "warmly:core",
           "warmly:platform",
           "com.squareup.okio:okio"

@@ -1,11 +1,17 @@
 package com.warmly.cli
 
-// import com.jakewharton.mosaic.runMosaic
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.jakewharton.mosaic.runMosaic
+import com.jakewharton.mosaic.ui.Column
 import com.warmly.core.BuildInfo
-// import com.warmly.terminal.Header
-// import com.warmly.terminal.StatusLine
-// import kotlinx.coroutines.delay
-// import kotlinx.coroutines.runBlocking
+import com.warmly.terminal.Header
+import com.warmly.terminal.StatusLine
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 
 fun main(args: Array<String>) {
     if (args.isEmpty()) {
@@ -45,25 +51,18 @@ private fun printHelp() {
     """.trimIndent())
 }
 
-private fun runInteractiveMode() {
-    println("${BuildInfo.APP_NAME} interactive mode (placeholder for Mosaic)")
-}
-
-/*
 private fun runInteractiveMode() = runBlocking {
     runMosaic {
-        setContent {
+        var status by remember { mutableStateOf("Initializing warmup engine...") }
+
+        Column {
             Header("${BuildInfo.APP_NAME} CLI")
-            StatusLine("Initializing warmup engine...")
+            StatusLine(status)
         }
 
-        // Simulate initialization
-        delay(2000)
-
-        setContent {
-            Header("${BuildInfo.APP_NAME} CLI")
-            StatusLine("Ready.")
+        LaunchedEffect(Unit) {
+            delay(2000)
+            status = "Ready."
         }
     }
 }
-*/

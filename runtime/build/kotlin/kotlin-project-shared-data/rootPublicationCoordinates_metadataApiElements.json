@@ -1,0 +1,8 @@
+{
+  "buildPath": ":",
+  "projectPath": ":runtime",
+  "moduleId": {
+    "groupId": "warmly",
+    "moduleId": "runtime"
+  }
+}

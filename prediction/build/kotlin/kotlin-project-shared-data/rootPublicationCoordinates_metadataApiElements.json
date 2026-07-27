@@ -1,0 +1,8 @@
+{
+  "buildPath": ":",
+  "projectPath": ":prediction",
+  "moduleId": {
+    "groupId": "warmly",
+    "moduleId": "prediction"
+  }
+}
