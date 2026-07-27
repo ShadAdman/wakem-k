@@ -15,6 +15,8 @@ fun printHelp() {
           runtime        Manage local AI runtime (Ollama)
           predict        Predict models to warm up based on context
           warm           Execute warmup plan for active project
+          daemon         Run Warmly in background for automatic warmup
+          config         View or change global configuration
           (none)         Launch interactive mode
 
         Options:

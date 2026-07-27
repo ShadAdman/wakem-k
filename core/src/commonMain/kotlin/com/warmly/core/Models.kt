@@ -16,7 +16,8 @@ data class Project(
     val skillPath: String? = null,
     val runtimeType: RuntimeType = RuntimeType.OLLAMA,
     val targetModels: List<String> = emptyList(),
-    val enablePrediction: Boolean = false
+    val enablePrediction: Boolean = false,
+    val lastWarmupTimestamp: Long = 0L
 )
 
 @Serializable

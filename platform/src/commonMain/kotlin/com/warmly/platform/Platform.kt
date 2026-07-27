@@ -5,6 +5,7 @@ interface Platform {
     val version: String
     val warmlyDir: String
     fun executeCommand(command: String): String?
+    fun getCurrentTimeMillis(): Long
 }
 
 expect fun getPlatform(): Platform

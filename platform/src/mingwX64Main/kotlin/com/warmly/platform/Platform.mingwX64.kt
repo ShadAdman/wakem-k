@@ -28,4 +28,8 @@ actual fun getPlatform(): Platform = object : Platform {
         }
         return result.toString()
     }
+
+    override fun getCurrentTimeMillis(): Long {
+        return time(null) * 1000L
+    }
 }

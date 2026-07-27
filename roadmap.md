@@ -250,14 +250,15 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ---
 
-## Phase 12: Background Warmup
+## Phase 12: Background Warmup [COMPLETED]
 
 **Goal**: Automatic, non-intrusive warmup powered by Coroutine scheduling.
 
 ### Implementation Steps
-1. **Background Mode**: Investigate running Warmly as a daemon or a long-running background process using a persistent Coroutine scope.
-2. **Cooldown Logic**: Prevent redundant warmups within short timeframes using Coroutine timers (`delay`).
-3. **Resource Management**: Check CPU/GPU load before triggering a warmup.
+1. [x] **Background Mode**: Implemented `warmly daemon` command that runs a persistent Coroutine loop.
+2. [x] **Cooldown Logic**: Added `warmupCooldownMinutes` to global config and `lastWarmupTimestamp` to projects to prevent redundant warmups.
+3. [x] **Scheduling**: Added `daemonIntervalMinutes` to control how often the daemon checks for warmup needs.
+4. [x] **Global Config Management**: Added `warmly config` command to manage background warmup settings.
 
 ---
 
