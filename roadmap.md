@@ -234,17 +234,19 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ---
 
-## Phase 11: Main Interactive Mosaic UI
+## Phase 11: Main Interactive Mosaic UI [COMPLETED]
 
 **Goal**: A polished, "dashboard" style interface for Warmly.
 
 ### Implementation Steps
-1. **Layout Design**:
-    - Header with version and status.
-    - Current project and model info.
-    - Prediction results.
-    - Action menu (Warm, Prompts, Skills, Settings).
-2. **Interactive Components**: Navigation between different views (Project list, Prompt editor).
+1. [x] **Layout Design**:
+    - [x] Header with version and status.
+    - [x] Current project and model info.
+    - [x] Prediction results with rationale.
+    - [x] Action menu (Warm, Prompts, Skills, Settings).
+2. [x] **Shared UI Components**: Created reusable Mosaic components in the `terminal` module (`Header`, `InfoRow`, `MenuHint`).
+3. [x] **Reactive Dashboard**: Implemented the main dashboard in `InteractiveMode.kt` using Compose state to show real-time connectivity and context status.
+4. [x] **Keyboard Interaction**: Added basic keyboard input handling for navigation and quit.
 
 ---
 
