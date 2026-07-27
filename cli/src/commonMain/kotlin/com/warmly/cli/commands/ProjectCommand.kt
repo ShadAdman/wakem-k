@@ -15,12 +15,13 @@ fun handleProjectCommands(args: List<String>) {
     when (val subCommand = args[0]) {
         "create" -> {
             if (args.size < 2) {
-                println("Usage: warmly project create <name>")
+                println("Usage: warmly project create <name> [sourcePath]")
                 return
             }
             val name = args[1]
-            projectManager.createProject(name)
-            println("Project '$name' created.")
+            val sourcePath = if (args.size > 2) args[2] else null
+            projectManager.createProject(name, sourcePath = sourcePath)
+            println("Project '$name' created" + (if (sourcePath != null) " with source path: $sourcePath" else "."))
         }
         "list" -> {
             val projects = projectManager.listProjects()

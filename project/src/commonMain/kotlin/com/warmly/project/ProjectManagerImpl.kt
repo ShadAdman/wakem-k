@@ -15,8 +15,8 @@ class ProjectManagerImpl : ProjectManager {
     }
     private val projectsDir = "${platform.warmlyDir}/projects"
 
-    override fun createProject(name: String, description: String): Project {
-        val project = Project(id = name, name = name, description = description)
+    override fun createProject(name: String, description: String, sourcePath: String?): Project {
+        val project = Project(id = name, name = name, description = description, sourcePath = sourcePath)
         val projectPath = "$projectsDir/$name/project.json"
         storage.save(projectPath, json.encodeToString(project))
         return project

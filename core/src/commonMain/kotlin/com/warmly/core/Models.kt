@@ -6,7 +6,8 @@ import kotlinx.serialization.Serializable
 data class Project(
     val id: String,
     val name: String,
-    val description: String = ""
+    val description: String = "",
+    val sourcePath: String? = null
 )
 
 @Serializable

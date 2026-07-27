@@ -104,7 +104,7 @@ This document outlines the detailed journey from the current initial project str
     - [x] `~/.warmly/projects/<project-name>/`: Dedicated directory for each project.
     - [x] `~/.warmly/projects/<project-name>/project.json`: Project metadata and configuration.
 3. [x] **Commands**:
-    - [x] `warmly project create <name>`: Creates project directory and `project.json`.
+    - [x] `warmly project create <name> [sourcePath]`: Creates project directory and `project.json`. Now optionally stores the local source code path for context initialization.
     - [x] `warmly project list`: Lists all projects by scanning the projects directory.
     - [x] `warmly project use <name>`: Updates `activeProjectId` in global `config.json`.
     - [x] `warmly project delete <name>`: Recursively deletes the project directory using Okio.
