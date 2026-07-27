@@ -1,0 +1,1 @@
+# Mock Skill\nAuto-discovered

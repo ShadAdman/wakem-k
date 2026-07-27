@@ -144,14 +144,30 @@ This document outlines the detailed journey from the current initial project str
 
 ---
 
-## Phase 7: Ollama Runtime Integration
+## Phase 7: Local AI Runtime Integration (Ollama)
 
-**Goal**: Connect Warmly to the local Ollama instance using non-blocking Coroutines.
+**Goal**: Connect Warmly to the user's existing local Ollama installation using its CLI/HTTP API and non-blocking Coroutines.
 
-### Implementation Steps
-1. **Ollama Client**: Implement the `runtime` module using a multiplatform HTTP client (e.g., Ktor) with Coroutine-based asynchronous I/O.
-2. **Health & Metadata**: Fetch available models and Ollama status.
-3. **Model Warmup**: Implement the `/api/generate` or `/api/chat` call with a warmup payload (or just a model load request).
+### Subphase 7.1: Runtime Abstraction & Project Models [COMPLETED]
+- [x] **Core Model Update**: Updated the `Project` model in `core` to include `runtimeType` (e.g., "Ollama") and a list of `targetModels`.
+- [x] **Runtime Interface**: Refined the `AIRuntime` interface in the `runtime` module to support common AI operations (health check, list available models, trigger warmup).
+- [x] **CLI Configuration**: Added `warmly project config-runtime <models>` to manage project-specific AI settings.
+
+### Subphase 7.2: Ollama Runtime Implementation
+- [ ] **Integration Logic**: Implement `OllamaRuntime` using the local Ollama HTTP API (`localhost:11434`) or CLI commands.
+- [ ] **Functionality**:
+    - Fetch local Ollama version and status (connectivity check).
+    - List models currently installed in the user's local Ollama instance.
+
+### Subphase 7.3: Warmup Logic (Model Loading)
+- [ ] **Predictive Loading**: Implement the specific calls (e.g., `/api/generate` with `keep_alive` parameter) to trigger model loading into GPU/CPU memory without waiting for a full response.
+- [ ] **Async Execution**: Ensure all runtime interactions are fully asynchronous using Kotlin Coroutines to avoid blocking the CLI.
+
+### Subphase 7.4: CLI Runtime Management
+- [ ] **Commands**:
+    - `warmly runtime status`: Verify connectivity to the local Ollama daemon.
+    - `warmly runtime models`: Display available models from the local engine.
+    - `warmly project config-runtime <model-names>`: Associate specific models with the active project for future predictive warmup.
 
 ---
 
@@ -237,8 +253,12 @@ This document outlines the detailed journey from the current initial project str
 - `storage`: Persistence verification for `config.json`, `project.json`, and `prompts.jsonl`.
 - **Abstraction Test**: Verify that the domain logic remains independent of the file-based storage implementation.
 
-### Manual Verification
-- Mosaic rendering in different terminal emulators (iTerm2, GNOME Terminal, CMD.exe).
+### Manual Verification Resources (`test/` folder)
+- **Structure**:
+    - `test/skills/`: Markdown files for testing explicit skill loading.
+    - `test/projects/`: Mock project sources for testing internal skill discovery and structure analysis.
+- **Usage**: Use these paths when running manual CLI tests (e.g., `warmly skill path test/skills`).
+- **Terminal Verification**: Mosaic rendering in different terminal emulators (iTerm2, GNOME Terminal, CMD.exe).
 
 ---
 

@@ -12,6 +12,7 @@ class ProjectManagerImpl : ProjectManager {
     private val json = Json { 
         prettyPrint = true 
         ignoreUnknownKeys = true
+        encodeDefaults = true
     }
     private val projectsDir = "${platform.warmlyDir}/projects"
 

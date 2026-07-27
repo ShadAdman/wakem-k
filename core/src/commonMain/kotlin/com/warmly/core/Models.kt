@@ -3,12 +3,19 @@ package com.warmly.core
 import kotlinx.serialization.Serializable
 
 @Serializable
+enum class RuntimeType {
+    OLLAMA
+}
+
+@Serializable
 data class Project(
     val id: String,
     val name: String,
     val description: String = "",
     val sourcePath: String? = null,
-    val skillPath: String? = null
+    val skillPath: String? = null,
+    val runtimeType: RuntimeType = RuntimeType.OLLAMA,
+    val targetModels: List<String> = emptyList()
 )
 
 @Serializable

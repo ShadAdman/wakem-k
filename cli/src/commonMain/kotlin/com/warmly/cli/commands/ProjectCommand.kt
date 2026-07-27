@@ -5,7 +5,7 @@ import com.warmly.project.ProjectManagerImpl
 
 fun handleProjectCommands(args: List<String>) {
     if (args.isEmpty()) {
-        println("Usage: warmly project [create|list|use|delete]")
+        println("Usage: warmly project [create|list|use|delete|config-runtime]")
         return
     }
 
@@ -57,6 +57,30 @@ fun handleProjectCommands(args: List<String>) {
             val name = args[1]
             projectManager.deleteProject(name)
             println("Project '$name' deleted.")
+        }
+        "config-runtime" -> {
+            val config = configService.getConfig()
+            val projectName = config.activeProjectId
+            if (projectName == null) {
+                println("Error: No active project selected.")
+                return
+            }
+            val project = projectManager.getProject(projectName)
+            if (project == null) {
+                println("Error: Project '$projectName' not found.")
+                return
+            }
+            if (args.size < 2) {
+                println("Project: ${project.name}")
+                println("Runtime: ${project.runtimeType}")
+                println("Target Models: ${if (project.targetModels.isEmpty()) "None" else project.targetModels.joinToString(", ")}")
+                println("\nUsage: warmly project config-runtime <model1> [model2] ...")
+                return
+            }
+            val models = args.drop(1)
+            val updatedProject = project.copy(targetModels = models)
+            projectManager.updateProject(updatedProject)
+            println("Target models updated for project '$projectName'.")
         }
         else -> println("Unknown project subcommand: $subCommand")
     }
