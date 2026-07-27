@@ -13,6 +13,7 @@ fun printHelp() {
           skill          Manage project skills (Markdown files)
           prompt         Manage project prompts (JSONL storage)
           runtime        Manage local AI runtime (Ollama)
+          predict        Predict models to warm up based on context
           (none)         Launch interactive mode
 
         Options:

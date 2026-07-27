@@ -11,7 +11,7 @@ import kotlinx.serialization.json.Json
 
 fun handleProjectCommands(args: List<String>) {
     if (args.isEmpty()) {
-        println("Usage: warmly project [create|list|use|delete|config-runtime|context]")
+        println("Usage: warmly project [create|list|use|delete|config-runtime|config-prediction|context]")
         return
     }
 
@@ -89,6 +89,29 @@ fun handleProjectCommands(args: List<String>) {
             val updatedProject = project.copy(targetModels = models)
             projectManager.updateProject(updatedProject)
             println("Target models updated for project '$projectName'.")
+        }
+        "config-prediction" -> {
+            val config = configService.getConfig()
+            val projectName = config.activeProjectId
+            if (projectName == null) {
+                println("Error: No active project selected.")
+                return
+            }
+            val project = projectManager.getProject(projectName)
+            if (project == null) {
+                println("Error: Project '$projectName' not found.")
+                return
+            }
+            if (args.size < 2) {
+                println("Project: ${project.name}")
+                println("Prediction Enabled: ${project.enablePrediction}")
+                println("\nUsage: warmly project config-prediction <true|false>")
+                return
+            }
+            val enabled = args[1].lowercase() == "true"
+            val updatedProject = project.copy(enablePrediction = enabled)
+            projectManager.updateProject(updatedProject)
+            println("Prediction ${if (enabled) "ENABLED" else "DISABLED"} for project '$projectName'.")
         }
         "context" -> {
             val config = configService.getConfig()

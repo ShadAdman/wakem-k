@@ -208,19 +208,21 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ---
 
-## Phase 9: Initial Prediction Engine
+## Phase 9: Initial Prediction Engine [COMPLETED]
 
-**Goal**: Predict the most likely model to warm up based on context.
+**Goal**: Predict the most likely model to warm up based on context. Users can toggle this setting to either use the prediction engine or fallback to their manually provided list of models.
 
 ### Implementation Steps
-1. **Rule-based Logic**: 
-    - Most frequent model used.
-    - Model affinity based on skill keywords (e.g., "Kotlin" -> "qwen2.5-coder").
-2. **Prediction Rationale**: Expose the "why" behind a prediction for the UI.
+1. [x] **Configurable Selection**: Added `enablePrediction` to `Project` model.
+2. [x] **Rule-based Logic**: Implemented `DefaultPredictionEngine` that:
+    - [x] Returns `targetModels` if prediction is disabled.
+    - [x] Uses context affinity to suggest models if enabled.
+3. [x] **Prediction Rationale**: Included `Rationale` and `Confidence` in `ModelPrediction` results.
+4. [x] **CLI Command**: Added `warmly predict` and `warmly project config-prediction`.
 
 ---
 
-## Phase 10: Warmup Orchestration (Model Wakeup)
+## Phase 10: Warmup Orchestration (Model Wakeup/warmup)
 
 **Goal**: Execute the warmup plan using Coroutines for concurrency. The focus is on priming the model without performing actual project tasks.
 
@@ -246,7 +248,7 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ---
 
-## Phase 12: Background Predictive Warmup
+## Phase 12: Background Warmup
 
 **Goal**: Automatic, non-intrusive warmup powered by Coroutine scheduling.
 

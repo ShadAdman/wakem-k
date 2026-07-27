@@ -15,7 +15,8 @@ data class Project(
     val sourcePath: String? = null,
     val skillPath: String? = null,
     val runtimeType: RuntimeType = RuntimeType.OLLAMA,
-    val targetModels: List<String> = emptyList()
+    val targetModels: List<String> = emptyList(),
+    val enablePrediction: Boolean = false
 )
 
 @Serializable
@@ -39,6 +40,13 @@ data class Prediction(
     val promptId: String,
     val result: String,
     val timestamp: Long
+)
+
+@Serializable
+data class ModelPrediction(
+    val modelName: String,
+    val confidence: Float,
+    val rationale: String
 )
 
 @Serializable
