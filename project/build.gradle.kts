@@ -16,5 +16,8 @@ kotlin {
             implementation(project(":platform"))
             implementation(libs.kotlinx.serialization.json)
         }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
     }
 }

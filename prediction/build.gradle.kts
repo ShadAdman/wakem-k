@@ -13,5 +13,8 @@ kotlin {
             implementation(project(":core"))
             implementation(project(":runtime"))
         }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
     }
 }

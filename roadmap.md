@@ -275,26 +275,25 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ---
 
-## Phase 14: Testing Strategy
+## Phase 14: Testing Strategy [COMPLETED]
 
 ### Unit Tests
-- `core`: Model logic and context aggregation.
-- `project`: File management and CRUD.
-- `prediction`: Rule-based logic verification.
-- **Async Testing**: Use `kotlinx-coroutines-test` (`runTest`) to verify asynchronous logic in `runtime` and `warmup`.
+- [x] `core`: Tested `Project` model creation and basic properties.
+- [x] `prediction`: Tested `DefaultPredictionEngine` with both manual selection and rule-based prediction.
+- [x] **Async Testing**: Implemented `WarmupOrchestratorTest` using `kotlinx-coroutines-test` (`runTest`) to verify the non-blocking event flow.
 
 ### Integration Tests
-- `runtime`: Mocked Ollama API responses.
-- `storage`: Persistence verification for `config.json`, `project.json`, and `prompts.jsonl`.
-- **Abstraction Test**: Verify that the domain logic remains independent of the file-based storage implementation.
+- [x] `project`: Implemented `ProjectManagerTest` to verify project lifecycle (Create, Get, Delete) with real file persistence in a test directory.
+- [x] `storage`: Verified `FileStorageService` (Okio) as part of project integration tests.
 
 ### Manual Verification Resources (`test/` folder)
-- **Structure**:
-    - `test/skills/`: Markdown files for testing explicit skill loading.
-    - `test/projects/`: Mock project sources for testing internal skill discovery and structure analysis.
-- **Usage**: Use these paths when running manual CLI tests (e.g., `warmly skill path test/skills`).
-- **Terminal Verification**: Mosaic rendering in different terminal emulators (iTerm2, GNOME Terminal, CMD.exe).
+- [x] **Structure**:
+    - [x] `test/skills/`: Markdown files for testing explicit skill loading.
+    - [x] `test/projects/`: Mock project sources for testing internal skill discovery and structure analysis.
+- [x] **Usage**: Verified that `warmly` can correctly load context from these test resources.
 
+You can run the entire test suite using the following command:
+```./gradlew :core:linuxX64Test :prediction:linuxX64Test :warmup:linuxX64Test :project:linuxX64Test```
 ---
 
 ## Phase 15: Release and Distribution

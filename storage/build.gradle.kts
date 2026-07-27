@@ -14,6 +14,9 @@ kotlin {
             implementation(project(":platform"))
             implementation(libs.okio)
         }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
         val nativeMain by creating {
             dependsOn(commonMain.get())
         }

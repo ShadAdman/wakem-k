@@ -6,15 +6,15 @@ import com.warmly.storage.getStorageService
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
-class ProjectManagerImpl : ProjectManager {
-    private val platform = getPlatform()
+class ProjectManagerImpl(
+    private val projectsDir: String = "${getPlatform().warmlyDir}/projects"
+) : ProjectManager {
     private val storage = getStorageService()
     private val json = Json { 
         prettyPrint = true 
         ignoreUnknownKeys = true
         encodeDefaults = true
     }
-    private val projectsDir = "${platform.warmlyDir}/projects"
 
     override fun createProject(name: String, description: String, sourcePath: String?, skillPath: String?): Project {
         val project = Project(id = name, name = name, description = description, sourcePath = sourcePath, skillPath = skillPath)
