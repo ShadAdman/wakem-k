@@ -1,9 +1,10 @@
 package com.warmly.prompts
 
+import com.warmly.core.Project
 import com.warmly.core.Prompt
 
 interface PromptManager {
-    fun addPrompt(text: String): Prompt
-    fun getPrompt(id: String): Prompt?
-    fun listPrompts(): List<Prompt>
+    fun addPrompt(project: Project, text: String): Prompt
+    fun listPrompts(project: Project): List<Prompt>
+    fun deletePrompt(project: Project, id: String)
 }

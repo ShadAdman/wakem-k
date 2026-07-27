@@ -1,5 +1,6 @@
 plugins {
-    kotlin("multiplatform")
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -12,6 +13,8 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":core"))
             implementation(project(":storage"))
+            implementation(project(":platform"))
+            implementation(libs.kotlinx.serialization.json)
         }
     }
 }
