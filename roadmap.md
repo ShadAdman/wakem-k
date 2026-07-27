@@ -262,14 +262,16 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ---
 
-## Phase 13: Platform Integration & Installation
+## Phase 13: Platform Integration & Installation [COMPLETED]
 
 **Goal**: Make Warmly a first-class citizen on every OS.
 
 ### Implementation Steps
-1. **PATH Integration**: Script to add `~/.local/bin` to PATH.
-2. **Native Interop**: Use C-interop if needed for better TTY control or backgrounding.
-3. **System Service**: (Optional) Provide systemd/Launchd templates.
+1. [x] **PATH Integration**: Created `install.sh` (macOS/Linux) and `install.ps1` (Windows) to install the binary to a location in the user's `PATH`.
+2. [x] **Direct Access**: The application can now be accessed by simply calling `warmly` from any terminal, without pointing to a `.kexe` or `.exe` file.
+3. [x] **Installation Scripts**:
+    - `install.sh`: Installs to `~/.local/bin/warmly`.
+    - `install.ps1`: Installs to `~/.warmly/bin/warmly.exe` and updates User PATH.
 
 ---
 
