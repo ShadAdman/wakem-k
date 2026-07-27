@@ -1,7 +1,10 @@
 package com.warmly.storage
 
 interface StorageService {
-    fun save(key: String, content: String)
-    fun load(key: String): String?
-    fun delete(key: String)
+    fun save(path: String, content: String)
+    fun load(path: String): String?
+    fun delete(path: String)
+    fun exists(path: String): Boolean
 }
+
+expect fun getStorageService(): StorageService

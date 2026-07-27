@@ -7,7 +7,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.jakewharton.mosaic.runMosaic
 import com.jakewharton.mosaic.ui.Column
+import com.jakewharton.mosaic.ui.Text
+import com.warmly.config.ConfigServiceImpl
 import com.warmly.core.BuildInfo
+import com.warmly.core.GlobalConfig
 import com.warmly.terminal.Header
 import com.warmly.terminal.StatusLine
 import kotlinx.coroutines.delay
@@ -52,11 +55,20 @@ private fun printHelp() {
 }
 
 private fun runInteractiveMode() = runBlocking {
+    val configService = ConfigServiceImpl()
+    var config = configService.getConfig()
+
+    if (config.activeProjectId == null) {
+        config = config.copy(activeProjectId = "demo-project")
+        configService.saveConfig(config)
+    }
+
     runMosaic {
         var status by remember { mutableStateOf("Initializing warmup engine...") }
 
         Column {
             Header("${BuildInfo.APP_NAME} CLI")
+            Text("Active Project: ${config.activeProjectId ?: "None"}")
             StatusLine(status)
         }
 

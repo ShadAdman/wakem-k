@@ -14,5 +14,12 @@ kotlin {
             implementation(project(":platform"))
             implementation(libs.okio)
         }
+        val nativeMain by creating {
+            dependsOn(commonMain.get())
+        }
+        macosArm64Main.get().dependsOn(nativeMain)
+        macosX64Main.get().dependsOn(nativeMain)
+        linuxX64Main.get().dependsOn(nativeMain)
+        mingwX64Main.get().dependsOn(nativeMain)
     }
 }

@@ -78,16 +78,19 @@ This document outlines the detailed journey from the current initial project str
 
 ---
 
-## Phase 3: Global Configuration
+## Phase 3: Global Configuration [COMPLETED]
 
 **Goal**: Implement persistent global settings for Warmly using a local file-based strategy.
 
 ### Implementation Steps
-1. **Config Directory**: Define platform-specific paths (e.g., `~/.warmly` on Unix).
-2. **Settings Format**: Implement JSON serialization for global configuration.
-3. **Primary Files**:
-    - `~/.warmly/config.json`: Global settings and active project ID.
-4. **Abstraction**: Ensure the `storage` module provides an interface that hides the file-system details from the rest of the application.
+1. [x] **Config Directory**: Defined platform-specific paths using `getenv` in the `platform` module (`~/.warmly`).
+2. [x] **Settings Format**: Implemented JSON serialization for global configuration using `kotlinx-serialization`.
+3. [x] **Primary Files**:
+    - [x] `~/.warmly/config.json`: Global settings and active project ID.
+4. [x] **Abstraction**: 
+    - [x] Created `StorageService` interface in `storage` module.
+    - [x] Implemented `FileStorageService` using Okio in `nativeMain`.
+    - [x] Implemented `ConfigService` in `config` module.
 
 ---
 
