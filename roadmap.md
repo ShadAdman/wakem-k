@@ -4,6 +4,23 @@ This document outlines the detailed journey from the current initial project str
 
 ---
 
+## Warmly's Core Goal: The "Wakeup" Philosophy
+
+**Warmly is NOT** for:
+- Automatically generating context files.
+- Making modifications to your source code.
+- Performing actual developer tasks.
+
+**Warmly IS** for:
+Priming and "waking up" your local AI model (e.g., Ollama) *before* you start working. By the time you open your IDE, the model is already in VRAM and has been "briefed" on your project's structure and goals.
+
+### Example Warmup Prompts:
+- *"Read the source code in this project and be prepared to assist."*
+- *"Load and read the project skills and file structure. Do not generate code yet."*
+- *"Here are today's tasks for the 'androidapp' project. Be prepared, but don't do anything yet."*
+
+---
+
 ## 1. Current State Assessment
 
 ### Existing Infrastructure
@@ -153,21 +170,17 @@ This document outlines the detailed journey from the current initial project str
 - [x] **Runtime Interface**: Refined the `AIRuntime` interface in the `runtime` module to support common AI operations (health check, list available models, trigger warmup).
 - [x] **CLI Configuration**: Added `warmly project config-runtime <models>` to manage project-specific AI settings.
 
-### Subphase 7.2: Ollama Runtime Implementation
-- [ ] **Integration Logic**: Implement `OllamaRuntime` using the local Ollama HTTP API (`localhost:11434`) or CLI commands.
-- [ ] **Functionality**:
-    - Fetch local Ollama version and status (connectivity check).
-    - List models currently installed in the user's local Ollama instance.
+### Subphase 7.3: Warmup Logic (Model Loading) [COMPLETED]
+- [x] **Predictive Loading**: Implemented specific calls to `/api/generate` with `keep_alive` parameter. Added support for "fire-and-forget" loading (`--no-wait`) to trigger VRAM allocation without blocking the CLI.
+- [x] **Async Execution**: All runtime interactions use Kotlin Coroutines (`suspend` functions) and the non-blocking Ktor HTTP client.
 
-### Subphase 7.3: Warmup Logic (Model Loading)
-- [ ] **Predictive Loading**: Implement the specific calls (e.g., `/api/generate` with `keep_alive` parameter) to trigger model loading into GPU/CPU memory without waiting for a full response.
-- [ ] **Async Execution**: Ensure all runtime interactions are fully asynchronous using Kotlin Coroutines to avoid blocking the CLI.
-
-### Subphase 7.4: CLI Runtime Management
-- [ ] **Commands**:
-    - `warmly runtime status`: Verify connectivity to the local Ollama daemon.
-    - `warmly runtime models`: Display available models from the local engine.
-    - `warmly project config-runtime <model-names>`: Associate specific models with the active project for future predictive warmup.
+### Subphase 7.4: CLI Runtime Management [COMPLETED]
+- [x] **Commands**:
+    - [x] `warmly runtime status`: Verify connectivity to the local Ollama daemon.
+    - [x] `warmly runtime models`: Display available models from the local engine.
+    - [x] `warmly project config-runtime <model-names>`: Associate specific models with the active project for future predictive warmup.
+    - [x] `warmly runtime config-url`: Configure custom Ollama endpoints.
+    - [x] `warmly runtime warmup <model> [keepAlive] [--no-wait]`: Manual warmup trigger with duration and wait control.
 
 ---
 
@@ -193,14 +206,15 @@ This document outlines the detailed journey from the current initial project str
 
 ---
 
-## Phase 10: Warmup Orchestration
+## Phase 10: Warmup Orchestration (Model Wakeup)
 
-**Goal**: Execute the warmup plan using Coroutines for concurrency.
+**Goal**: Execute the warmup plan using Coroutines for concurrency. The focus is on priming the model without performing actual project tasks.
 
 ### Implementation Steps
 1. **Warmup Task**: Create a background-friendly task that calls the runtime. Use `Job` or `Deferred` to manage task lifecycle.
-2. **Progress Reporting**: Use Mosaic and Coroutine `Flow` or state updates to show a progress bar or status during warmup.
-3. **Cancellation**: Support canceling an ongoing warmup by cancelling the associated Coroutine scope.
+2. **Priming Prompts**: Orchestrate the sequence of "wakeup" prompts (e.g., project structure overview, skills briefing).
+3. **Progress Reporting**: Use Mosaic and Coroutine `Flow` or state updates to show a progress bar or status during warmup.
+4. **Cancellation**: Support canceling an ongoing warmup by cancelling the associated Coroutine scope.
 
 ---
 

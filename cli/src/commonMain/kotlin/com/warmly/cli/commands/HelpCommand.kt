@@ -12,6 +12,7 @@ fun printHelp() {
           project        Manage warmup projects (CRUD, config-runtime)
           skill          Manage project skills (Markdown files)
           prompt         Manage project prompts (JSONL storage)
+          runtime        Manage local AI runtime (Ollama)
           (none)         Launch interactive mode
 
         Options:
