@@ -1,8 +1,8 @@
-package com.warmly.skills
+package com.wakem.skills
 
-import com.warmly.core.Project
-import com.warmly.core.Skill
-import com.warmly.storage.getStorageService
+import com.wakem.core.Project
+import com.wakem.core.Skill
+import com.wakem.storage.getStorageService
 
 class SkillLoaderImpl : SkillLoader {
     private val storage = getStorageService()
@@ -15,9 +15,9 @@ class SkillLoaderImpl : SkillLoader {
             skills.addAll(discoverSkillsInPath(path))
         }
 
-        // 2. Load from internal sourcePath/.warmly/skills
+        // 2. Load from internal sourcePath/.wakem/skills
         project.sourcePath?.let { sourcePath ->
-            val internalPath = if (sourcePath.endsWith("/")) "${sourcePath}.warmly/skills" else "$sourcePath/.warmly/skills"
+            val internalPath = if (sourcePath.endsWith("/")) "${sourcePath}.wakem/skills" else "$sourcePath/.wakem/skills"
             skills.addAll(discoverSkillsInPath(internalPath))
         }
 
@@ -28,7 +28,7 @@ class SkillLoaderImpl : SkillLoader {
     override fun loadSkill(project: Project, name: String): Skill? {
         // Try internal path first (internally managed takes priority)
         project.sourcePath?.let { sourcePath ->
-            val internalPath = if (sourcePath.endsWith("/")) "${sourcePath}.warmly/skills" else "$sourcePath/.warmly/skills"
+            val internalPath = if (sourcePath.endsWith("/")) "${sourcePath}.wakem/skills" else "$sourcePath/.wakem/skills"
             val skill = loadSkillFromPath(internalPath, name)
             if (skill != null) return skill
         }

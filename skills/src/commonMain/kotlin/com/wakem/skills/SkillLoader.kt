@@ -1,7 +1,7 @@
-package com.warmly.skills
+package com.wakem.skills
 
-import com.warmly.core.Project
-import com.warmly.core.Skill
+import com.wakem.core.Project
+import com.wakem.core.Skill
 
 interface SkillLoader {
     fun listSkills(project: Project): List<Skill>
