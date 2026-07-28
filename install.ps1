@@ -1,9 +1,9 @@
-# Warmly Local Installation Script (Windows)
+# Wakem Local Installation Script (Windows)
 
-$AppName = "warmly"
-$InstallDir = Join-Path $HOME ".warmly\bin"
+$AppName = "wakem"
+$InstallDir = Join-Path $HOME ".wakem\bin"
 $ProjectRoot = Get-Location
-$BinarySource = Join-Path $ProjectRoot "cli\build\bin\mingwX64\debugExecutable\warmly.exe"
+$BinarySource = Join-Path $ProjectRoot "cli\build\bin\mingwX64\debugExecutable\wakem.exe"
 
 Write-Host "Installing $AppName..." -ForegroundColor Cyan
 

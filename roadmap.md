@@ -1,17 +1,17 @@
-# Warmly Implementation Roadmap
+# Wakem Implementation Roadmap
 
 This document outlines the detailed journey from the current initial project structure to a fully functional Predictive AI Warmup CLI application.
 
 ---
 
-## Warmly's Core Goal: The "Wakeup" Philosophy
+## Wakem's Core Goal: The "Wakeup" Philosophy
 
-**Warmly is NOT** for:
+**Wakem is NOT** for:
 - Automatically generating context files.
 - Making modifications to your source code.
 - Performing actual developer tasks.
 
-**Warmly IS** for:
+**Wakem IS** for:
 Priming and "waking up" your local AI model (e.g., Ollama) *before* you start working. By the time you open your IDE, the model is already in VRAM and has been "briefed" on your project's structure and goals.
 
 ### Example Warmup Prompts:
@@ -30,8 +30,8 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 - **Placeholder Logic**: 
     - `ProjectManager` interface in `project`.
     - `AIRuntime` interface and `OllamaRuntime` placeholder in `runtime`.
-- **CLI State**: `cli` module is configured for an executable with entry point `com.warmly.cli.main`, but contains no source code yet.
-- **Documentation**: `warmly.md` defines the architectural vision.
+- **CLI State**: `cli` module is configured for an executable with entry point `com.wakem.cli.main`, but contains no source code yet.
+- **Documentation**: `wakem.md` defines the architectural vision.
 
 ### Known Limitations
 - The application currently does not compile due to the missing CLI entry point.
@@ -45,29 +45,29 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ## Phase 1: Working CLI and Native Terminal Execution [COMPLETED]
 
-**Goal**: Achieve a working `warmly --version` command as a native executable running in a real terminal.
+**Goal**: Achieve a working `wakem --version` command as a native executable running in a real terminal.
 
 ### Prerequisites
 - [x] Fix `cli` module configuration.
 - [x] Choose a versioning strategy.
 
 ### Implementation Steps
-1. [x] **CLI Entry Point**: Create `src/commonMain/kotlin/com/warmly/cli/Main.kt` with a `main` function handling arguments.
+1. [x] **CLI Entry Point**: Create `src/commonMain/kotlin/com/wakem/cli/Main.kt` with a `main` function handling arguments.
 2. [x] **Version Management**:
-    - [x] Created `core/src/commonMain/kotlin/com/warmly/core/BuildInfo.kt` as a single source of truth for VERSION and APP_NAME.
+    - [x] Created `core/src/commonMain/kotlin/com/wakem/core/BuildInfo.kt` as a single source of truth for VERSION and APP_NAME.
 3. [x] **Argument Parsing**:
     - [x] Implemented basic parsing for `--version` and `--help`.
     - [x] Support unknown command detection.
 4. [x] **Native Executable Build**:
     - [x] Verified `linkDebugExecutableLinuxX64` task.
-    - [x] Standardized output locations: `cli/build/bin/linuxX64/debugExecutable/warmly.kexe`.
+    - [x] Standardized output locations: `cli/build/bin/linuxX64/debugExecutable/wakem.kexe`.
 
 ### Direct Terminal Execution Workflow
-- **Development Command**: Create a helper script (e.g., `./warmly-dev`) or a custom Gradle task to build and then print the path to the executable.
+- **Development Command**: Create a helper script (e.g., `./wakem-dev`) or a custom Gradle task to build and then print the path to the executable.
 - **TTY Verification**: Implement a check to ensure the process is running in a real TTY before initializing any Mosaic components (for future phases).
 
 ### Acceptance Criteria
-- Running `warmly --version` in macOS/Linux/Windows terminal returns the correct version string.
+- Running `wakem --version` in macOS/Linux/Windows terminal returns the correct version string.
 - Command-line help prints correctly.
 - Exit codes are `0` for success and non-zero for unknown commands.
 
@@ -90,20 +90,20 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 4. [x] **Graceful Shutdown**: Mosaic handles standard signals and terminal restoration.
 
 ### Acceptance Criteria
-- `warmly` (no args) launches a placeholder Mosaic screen.
+- `wakem` (no args) launches a placeholder Mosaic screen.
 - Ctrl+C exits cleanly and restores the terminal cursor/state.
 
 ---
 
 ## Phase 3: Global Configuration [COMPLETED]
 
-**Goal**: Implement persistent global settings for Warmly using a local file-based strategy.
+**Goal**: Implement persistent global settings for Wakem using a local file-based strategy.
 
 ### Implementation Steps
-1. [x] **Config Directory**: Defined platform-specific paths using `getenv` in the `platform` module (`~/.warmly`).
+1. [x] **Config Directory**: Defined platform-specific paths using `getenv` in the `platform` module (`~/.wakem`).
 2. [x] **Settings Format**: Implemented JSON serialization for global configuration using `kotlinx-serialization`.
 3. [x] **Primary Files**:
-    - [x] `~/.warmly/config.json`: Global settings and active project ID.
+    - [x] `~/.wakem/config.json`: Global settings and active project ID.
 4. [x] **Abstraction**: 
     - [x] Created `StorageService` interface in `storage` module.
     - [x] Implemented `FileStorageService` using Okio in `nativeMain`.
@@ -118,13 +118,13 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 ### Implementation Steps
 1. [x] **Project CRUD**: Implemented `ProjectManagerImpl` in the `project` module.
 2. [x] **Filesystem Layout**:
-    - [x] `~/.warmly/projects/<project-name>/`: Dedicated directory for each project.
-    - [x] `~/.warmly/projects/<project-name>/project.json`: Project metadata and configuration.
+    - [x] `~/.wakem/projects/<project-name>/`: Dedicated directory for each project.
+    - [x] `~/.wakem/projects/<project-name>/project.json`: Project metadata and configuration.
 3. [x] **Commands**:
-    - [x] `warmly project create <name> [sourcePath]`: Creates project directory and `project.json`. Now optionally stores the local source code path for context initialization.
-    - [x] `warmly project list`: Lists all projects by scanning the projects directory.
-    - [x] `warmly project use <name>`: Updates `activeProjectId` in global `config.json`.
-    - [x] `warmly project delete <name>`: Recursively deletes the project directory using Okio.
+    - [x] `wakem project create <name> [sourcePath]`: Creates project directory and `project.json`. Now optionally stores the local source code path for context initialization.
+    - [x] `wakem project list`: Lists all projects by scanning the projects directory.
+    - [x] `wakem project use <name>`: Updates `activeProjectId` in global `config.json`.
+    - [x] `wakem project delete <name>`: Recursively deletes the project directory using Okio.
 
 ---
 
@@ -137,12 +137,12 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 2. [x] **Content Representation**: Load file content into `Skill` models.
 3. [x] **Project Association & Internal Management**:
     - [x] Added `skillPath` to `Project` model for manual skill management.
-    - [x] Implemented **Internal Skill Discovery**: Automatically scan for skills in `<sourcePath>/.warmly/skills` if a project source path is provided.
+    - [x] Implemented **Internal Skill Discovery**: Automatically scan for skills in `<sourcePath>/.wakem/skills` if a project source path is provided.
     - [x] Prioritize internally managed skills over explicit ones when loading by name.
 4. [x] **CLI Subcommands**:
-    - [x] `warmly skill path`: Manage explicit skill directory.
-    - [x] `warmly skill list`: List skills from both explicit and internal project paths.
-    - [x] `warmly skill show <name>`: Display skill content from any discovered path.
+    - [x] `wakem skill path`: Manage explicit skill directory.
+    - [x] `wakem skill list`: List skills from both explicit and internal project paths.
+    - [x] `wakem skill show <name>`: Display skill content from any discovered path.
 
 ---
 
@@ -152,23 +152,23 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ### Implementation Steps
 1. [x] **Prompt Persistence**: 
-    - [x] Store prompts in `~/.warmly/projects/<project-name>/prompts.jsonl`.
+    - [x] Store prompts in `~/.wakem/projects/<project-name>/prompts.jsonl`.
     - [x] Use JSONL (JSON Lines) for easy appending and parsing.
 2. [x] **CLI Interface**:
-    - [x] `warmly prompt add`: Support adding prompts with automatic ID generation.
-    - [x] `warmly prompt list`: List all prompts associated with the active project.
-    - [x] `warmly prompt delete <id>`: Remove a specific prompt by its ID.
+    - [x] `wakem prompt add`: Support adding prompts with automatic ID generation.
+    - [x] `wakem prompt list`: List all prompts associated with the active project.
+    - [x] `wakem prompt delete <id>`: Remove a specific prompt by its ID.
 
 ---
 
 ## Phase 7: Local AI Runtime Integration (Ollama)
 
-**Goal**: Connect Warmly to the user's existing local Ollama installation using its CLI/HTTP API and non-blocking Coroutines.
+**Goal**: Connect Wakem to the user's existing local Ollama installation using its CLI/HTTP API and non-blocking Coroutines.
 
 ### Subphase 7.1: Runtime Abstraction & Project Models [COMPLETED]
 - [x] **Core Model Update**: Updated the `Project` model in `core` to include `runtimeType` (e.g., "Ollama") and a list of `targetModels`.
 - [x] **Runtime Interface**: Refined the `AIRuntime` interface in the `runtime` module to support common AI operations (health check, list available models, trigger warmup).
-- [x] **CLI Configuration**: Added `warmly project config-runtime <models>` to manage project-specific AI settings.
+- [x] **CLI Configuration**: Added `wakem project config-runtime <models>` to manage project-specific AI settings.
 
 ### Subphase 7.2: Ollama Runtime Implementation [COMPLETED]
 - [x] **Integration Logic**: Implemented `OllamaRuntime` using the local Ollama HTTP API with Ktor.
@@ -178,7 +178,7 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
     - [x] Connectivity check via `/api/version` (HTTP) or `ollama --version` (CLI).
     - [x] Model listing via `/api/tags` (HTTP) or `ollama list` (CLI).
     - [x] Predictive warmup via `/api/generate` (HTTP) or `ollama run` (CLI).
-- [x] **CLI Commands**: Added `warmly runtime status|models|warmup|config-url`.
+- [x] **CLI Commands**: Added `wakem runtime status|models|warmup|config-url`.
 
 ### Subphase 7.3: Warmup Logic (Model Loading) [COMPLETED]
 - [x] **Predictive Loading**: Implemented specific calls to `/api/generate` with `keep_alive` parameter. Added support for "fire-and-forget" loading (`--no-wait`) to trigger VRAM allocation without blocking the CLI.
@@ -186,11 +186,11 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 
 ### Subphase 7.4: CLI Runtime Management [COMPLETED]
 - [x] **Commands**:
-    - [x] `warmly runtime status`: Verify connectivity to the local Ollama daemon.
-    - [x] `warmly runtime models`: Display available models from the local engine.
-    - [x] `warmly project config-runtime <model-names>`: Associate specific models with the active project for future predictive warmup.
-    - [x] `warmly runtime config-url`: Configure custom Ollama endpoints.
-    - [x] `warmly runtime warmup <model> [keepAlive] [--no-wait]`: Manual warmup trigger with duration and wait control.
+    - [x] `wakem runtime status`: Verify connectivity to the local Ollama daemon.
+    - [x] `wakem runtime models`: Display available models from the local engine.
+    - [x] `wakem project config-runtime <model-names>`: Associate specific models with the active project for future predictive warmup.
+    - [x] `wakem runtime config-url`: Configure custom Ollama endpoints.
+    - [x] `wakem runtime warmup <model> [keepAlive] [--no-wait]`: Manual warmup trigger with duration and wait control.
 
 ---
 
@@ -204,7 +204,7 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
     - [x] Project metadata and runtime configuration.
     - [x] Discovered skills (from both explicit and internal paths).
     - [x] Manual prompts from JSONL storage.
-3. [x] **Verification**: Added `warmly project context` command to display the unified data structure in JSON format.
+3. [x] **Verification**: Added `wakem project context` command to display the unified data structure in JSON format.
 
 ---
 
@@ -218,7 +218,7 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
     - [x] Returns `targetModels` if prediction is disabled.
     - [x] Uses context affinity to suggest models if enabled.
 3. [x] **Prediction Rationale**: Included `Rationale` and `Confidence` in `ModelPrediction` results.
-4. [x] **CLI Command**: Added `warmly predict` and `warmly project config-prediction`.
+4. [x] **CLI Command**: Added `wakem predict` and `wakem project config-prediction`.
 
 ---
 
@@ -230,13 +230,13 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 1. [x] **Warmup Task**: Created `WarmupOrchestratorImpl` that coordinates model loading and priming.
 2. [x] **Priming Prompts**: Orchestrates the sequence of "wakeup" prompts (e.g., project structure overview, skills briefing).
 3. [x] **Progress Reporting**: Implemented `WarmupEvent` flow to report status updates to the CLI.
-4. [x] **CLI Integration**: Added `warmly warm` command to execute the full wakeup sequence for the active project.
+4. [x] **CLI Integration**: Added `wakem warm` command to execute the full wakeup sequence for the active project.
 
 ---
 
 ## Phase 11: Main Interactive Mosaic UI [COMPLETED]
 
-**Goal**: A polished, "dashboard" style interface for Warmly.
+**Goal**: A polished, "dashboard" style interface for Wakem.
 
 ### Implementation Steps
 1. [x] **Layout Design**:
@@ -255,23 +255,23 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 **Goal**: Automatic, non-intrusive warmup powered by Coroutine scheduling.
 
 ### Implementation Steps
-1. [x] **Background Mode**: Implemented `warmly daemon` command that runs a persistent Coroutine loop.
+1. [x] **Background Mode**: Implemented `wakem daemon` command that runs a persistent Coroutine loop.
 2. [x] **Cooldown Logic**: Added `warmupCooldownMinutes` to global config and `lastWarmupTimestamp` to projects to prevent redundant warmups.
 3. [x] **Scheduling**: Added `daemonIntervalMinutes` to control how often the daemon checks for warmup needs.
-4. [x] **Global Config Management**: Added `warmly config` command to manage background warmup settings.
+4. [x] **Global Config Management**: Added `wakem config` command to manage background warmup settings.
 
 ---
 
 ## Phase 13: Platform Integration & Installation [COMPLETED]
 
-**Goal**: Make Warmly a first-class citizen on every OS.
+**Goal**: Make Wakem a first-class citizen on every OS.
 
 ### Implementation Steps
 1. [x] **PATH Integration**: Created `install.sh` (macOS/Linux) and `install.ps1` (Windows) to install the binary to a location in the user's `PATH`.
-2. [x] **Direct Access**: The application can now be accessed by simply calling `warmly` from any terminal, without pointing to a `.kexe` or `.exe` file.
+2. [x] **Direct Access**: The application can now be accessed by simply calling `wakem` from any terminal, without pointing to a `.kexe` or `.exe` file.
 3. [x] **Installation Scripts**:
-    - `install.sh`: Installs to `~/.local/bin/warmly`.
-    - `install.ps1`: Installs to `~/.warmly/bin/warmly.exe` and updates User PATH.
+    - `install.sh`: Installs to `~/.local/bin/wakem`.
+    - `install.ps1`: Installs to `~/.wakem/bin/wakem.exe` and updates User PATH.
 
 ---
 
@@ -290,7 +290,7 @@ Priming and "waking up" your local AI model (e.g., Ollama) *before* you start wo
 - [x] **Structure**:
     - [x] `test/skills/`: Markdown files for testing explicit skill loading.
     - [x] `test/projects/`: Mock project sources for testing internal skill discovery and structure analysis.
-- [x] **Usage**: Verified that `warmly` can correctly load context from these test resources.
+- [x] **Usage**: Verified that `wakem` can correctly load context from these test resources.
 
 You can run the entire test suite using the following command:
 ```./gradlew :core:linuxX64Test :prediction:linuxX64Test :warmup:linuxX64Test :project:linuxX64Test```
@@ -310,7 +310,7 @@ You can run the entire test suite using the following command:
 ## Storage Strategy & Evolution
 
 ### Initial Implementation: Local File-Based
-- **Root**: `~/.warmly/`
+- **Root**: `~/.wakem/`
 - **Global**: `config.json`
 - **Projects**: `projects/<project-name>/project.json`
 - **Prompts**: `projects/<project-name>/prompts.jsonl`
@@ -324,5 +324,5 @@ You can run the entire test suite using the following command:
 
 ---
 
-## Mapping to `warmly.md`
-This roadmap aligns with the architecture and vision defined in `warmly.md`. It respects the constraints of local-first, manual prompts, and rule-based prediction for the initial version.
+## Mapping to `wakem.md`
+This roadmap aligns with the architecture and vision defined in `wakem.md`. It respects the constraints of local-first, manual prompts, and rule-based prediction for the initial version.

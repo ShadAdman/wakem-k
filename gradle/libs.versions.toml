@@ -5,6 +5,7 @@ coroutines = "1.8.1"
 okio = "3.9.0"
 serialization = "1.7.1"
 ktor = "2.3.12"
+compose = "1.11.1"
 
 [libraries]
 mosaic-runtime = { module = "com.jakewharton.mosaic:mosaic-runtime", version.ref = "mosaic" }
@@ -22,3 +23,4 @@ okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+jetbrains-compose = { id = "org.jetbrains.compose", version.ref = "compose" }

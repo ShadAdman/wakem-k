@@ -15,16 +15,16 @@ jobs:
         include:
           - os: macos-latest
             target: macosArm64
-            binary: cli/build/bin/macosArm64/releaseExecutable/warmly.kexe
-            artifact: warmly-macos-arm64
+            binary: cli/build/bin/macosArm64/releaseExecutable/wakem.kexe
+            artifact: wakem-macos-arm64
           - os: ubuntu-latest
             target: linuxX64
-            binary: cli/build/bin/linuxX64/releaseExecutable/warmly.kexe
-            artifact: warmly-linux-x64
+            binary: cli/build/bin/linuxX64/releaseExecutable/wakem.kexe
+            artifact: wakem-linux-x64
           - os: windows-latest
             target: mingwX64
-            binary: cli/build/bin/mingwX64/releaseExecutable/warmly.exe
-            artifact: warmly-windows-x64.exe
+            binary: cli/build/bin/mingwX64/releaseExecutable/wakem.exe
+            artifact: wakem-windows-x64.exe
 
     runs-on: ${{ matrix.os }}
 

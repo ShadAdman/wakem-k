@@ -8,7 +8,7 @@ pluginManagement {
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "0.10.0"
 }
-rootProject.name = "warmly"
+rootProject.name = "wakem"
 
 include(":cli")
 include(":core")
@@ -22,3 +22,4 @@ include(":storage")
 include(":terminal")
 include(":platform")
 include(":config")
+include(":doc")

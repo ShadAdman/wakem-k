@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Warmly Local Installation Script (macOS/Linux)
+# Wakem Local Installation Script (macOS/Linux)
 set -e
 
-APP_NAME="warmly"
+APP_NAME="wakem"
 INSTALL_DIR="$HOME/.local/bin"
 PROJECT_ROOT=$(pwd)
 
@@ -14,12 +14,12 @@ OS_TYPE=$(uname -s)
 ARCH_TYPE=$(uname -m)
 
 if [ "$OS_TYPE" == "Linux" ]; then
-    BINARY_SOURCE="$PROJECT_ROOT/cli/build/bin/linuxX64/debugExecutable/warmly.kexe"
+    BINARY_SOURCE="$PROJECT_ROOT/cli/build/bin/linuxX64/debugExecutable/wakem.kexe"
 elif [ "$OS_TYPE" == "Darwin" ]; then
     if [ "$ARCH_TYPE" == "arm64" ]; then
-        BINARY_SOURCE="$PROJECT_ROOT/cli/build/bin/macosArm64/debugExecutable/warmly.kexe"
+        BINARY_SOURCE="$PROJECT_ROOT/cli/build/bin/macosArm64/debugExecutable/wakem.kexe"
     else
-        BINARY_SOURCE="$PROJECT_ROOT/cli/build/bin/macosX64/debugExecutable/warmly.kexe"
+        BINARY_SOURCE="$PROJECT_ROOT/cli/build/bin/macosX64/debugExecutable/wakem.kexe"
     fi
 else
     echo "Unsupported OS: $OS_TYPE"

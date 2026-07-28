@@ -1,15 +1,15 @@
-# Warmly
+# Wakem
 
-Warmly is a CLI tool for predictive AI warmup, built with Kotlin Multiplatform.
+Wakem is a CLI tool for predictive AI warmup, built with Kotlin Multiplatform.
 
 ## Core Philosophy: The "Wakeup" Engine
 
-Warmly is designed to prime and "wake up" your local AI model (e.g., Ollama) *before* you start working. By the time you open your IDE, the model is already in VRAM and has been "briefed" on your project's structure and goals.
+Wakem is designed to prime and "wake up" your local AI model (e.g., Ollama) *before* you start working. By the time you open your IDE, the model is already in VRAM and has been "briefed" on your project's structure and goals.
 
 ## Features
 
-- **Project Management**: Organize your AI warmup tasks into projects. Stored in `~/.warmly/`.
-- **Skill Loading**: Import domain-specific skills from Markdown files or auto-discover them in `<sourcePath>/.warmly/skills`.
+- **Project Management**: Organize your AI warmup tasks into projects. Stored in `~/.wakem/`.
+- **Skill Loading**: Import domain-specific skills from Markdown files or auto-discover them in `<sourcePath>/.wakem/skills`.
 - **Ollama Integration**: Automatic connectivity to your local Ollama instance with CLI fallback.
 - **Initial Prediction**: Rule-based engine to predict which models to warm up based on your project context.
 - **Background Daemon**: Automatic periodic warmup to keep your models ready.
@@ -37,37 +37,37 @@ Warmly is designed to prime and "wake up" your local AI model (e.g., Ollama) *be
 .\install.ps1
 ```
 
-Once installed, you can run `warmly` from any directory.
+Once installed, you can run `wakem` from any directory.
 
 ### Quick Start
 
 ```bash
 # 1. Create a project
-warmly project create my-app /path/to/my-app
+wakem project create my-app /path/to/my-app
 
 # 2. Use the project
-warmly project use my-app
+wakem project use my-app
 
 # 3. Add a warmup prompt
-warmly prompt add "Review my current project structure and be prepared for development."
+wakem prompt add "Review my current project structure and be prepared for development."
 
 # 4. Trigger a manual warmup
-warmly warm
+wakem warm
 
 # 5. Launch the interactive dashboard
-warmly
+wakem
 ```
 
 ## Advanced Usage
 
 ### Runtime Configuration
-- Check status: `warmly runtime status`
-- List models: `warmly runtime models`
-- Set custom URL: `warmly runtime config-url http://localhost:11434`
+- Check status: `wakem runtime status`
+- List models: `wakem runtime models`
+- Set custom URL: `wakem runtime config-url http://localhost:11434`
 
 ### Background Daemon
-- Start daemon: `warmly daemon`
-- Configure daemon: `warmly config daemon-interval 10`
+- Start daemon: `wakem daemon`
+- Configure daemon: `wakem config daemon-interval 10`
 
 ## Development
 
@@ -82,4 +82,4 @@ warmly
 
 ## Project Structure
 
-Refer to [warmly.md](warmly.md) for a detailed breakdown of the internal architecture and [roadmap.md](roadmap.md) for the implementation journey.
+Refer to [wakem.md](wakem.md) for a detailed breakdown of the internal architecture and [roadmap.md](roadmap.md) for the implementation journey.

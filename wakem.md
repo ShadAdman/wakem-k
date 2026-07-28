@@ -1,13 +1,13 @@
-# Warmly
+# Wakem
 
 ## Overview
-Warmly is a personal **Predictive AI Warmup** CLI tool built with Kotlin Multiplatform. It helps developers and AI users ensure their local AI models (starting with Ollama) are primed and ready with the necessary context, skills, and prompts before they start their actual work.
+Wakem is a personal **Predictive AI Warmup** CLI tool built with Kotlin Multiplatform. It helps developers and AI users ensure their local AI models (starting with Ollama) are primed and ready with the necessary context, skills, and prompts before they start their actual work.
 
 ## Product Goal
 Provide a seamless, project-based CLI experience for managing AI model state, reducing latency and context-switching overhead by predicting and preparing the AI runtime environment.
 
 ## Architecture
-Warmly follows a modular, project-centric architecture. It is designed to be local-first and cross-platform, keeping the core logic decoupled from specific AI runtimes (like Ollama) and UI frameworks (like Mosaic).
+Wakem follows a modular, project-centric architecture. It is designed to be local-first and cross-platform, keeping the core logic decoupled from specific AI runtimes (like Ollama) and UI frameworks (like Mosaic).
 
 ## Modules
 - **cli**: User-facing entry point and command orchestration.
@@ -24,7 +24,7 @@ Warmly follows a modular, project-centric architecture. It is designed to be loc
 - **config**: Global and project configuration management.
 
 ## Project Model
-A Warmly project consists of:
+A Wakem project consists of:
 - **Runtime/Model Configuration**: Settings for the AI engine.
 - **Skills**: Markdown files (`.md`) providing domain expertise.
 - **Manual Prompts**: User-defined prompts for warmup.
