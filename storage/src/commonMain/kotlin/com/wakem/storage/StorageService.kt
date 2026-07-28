@@ -1,4 +1,4 @@
-package com.warmly.storage
+package com.wakem.storage
 
 interface StorageService {
     fun save(path: String, content: String)
