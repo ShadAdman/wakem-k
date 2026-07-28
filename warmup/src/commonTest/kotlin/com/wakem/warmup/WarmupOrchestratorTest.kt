@@ -1,9 +1,9 @@
-package com.warmly.warmup
+package com.wakem.warmup
 
-import com.warmly.core.Prediction
-import com.warmly.core.Prompt
-import com.warmly.core.WarmupPlan
-import com.warmly.runtime.AIRuntime
+import com.wakem.core.Prediction
+import com.wakem.core.Prompt
+import com.wakem.core.WarmupPlan
+import com.wakem.runtime.AIRuntime
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test

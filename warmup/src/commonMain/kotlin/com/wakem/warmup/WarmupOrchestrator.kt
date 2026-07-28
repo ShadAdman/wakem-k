@@ -1,6 +1,6 @@
-package com.warmly.warmup
+package com.wakem.warmup
 
-import com.warmly.core.WarmupPlan
+import com.wakem.core.WarmupPlan
 import kotlinx.coroutines.flow.Flow
 
 sealed class WarmupEvent {

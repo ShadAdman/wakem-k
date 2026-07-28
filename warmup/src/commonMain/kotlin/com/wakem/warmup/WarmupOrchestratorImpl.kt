@@ -1,7 +1,7 @@
-package com.warmly.warmup
+package com.wakem.warmup
 
-import com.warmly.core.WarmupPlan
-import com.warmly.runtime.AIRuntime
+import com.wakem.core.WarmupPlan
+import com.wakem.runtime.AIRuntime
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
@@ -27,7 +27,7 @@ class WarmupOrchestratorImpl(private val runtime: AIRuntime) : WarmupOrchestrato
                 // Simplified: just trigger a minimal generation to "warm" the context
                 // In Phase 7.2 we saw predict(prompt) returns Prediction.
                 // We'll use a dummy prompt object.
-                runtime.predict(com.warmly.core.Prompt(id = "warmup", text = promptText))
+                runtime.predict(com.wakem.core.Prompt(id = "warmup", text = promptText))
                 emit(WarmupEvent.PromptCompleted(promptText))
             } catch (e: Exception) {
                 emit(WarmupEvent.Error("Failed to run priming prompt: ${e.message}"))
