@@ -1,18 +1,18 @@
-package com.warmly.cli
+package com.wakem.cli
 
 import androidx.compose.runtime.*
 import com.jakewharton.mosaic.layout.onKeyEvent
 import com.jakewharton.mosaic.modifier.Modifier
 import com.jakewharton.mosaic.runMosaic
 import com.jakewharton.mosaic.ui.*
-import com.warmly.config.ConfigServiceImpl
-import com.warmly.core.*
-import com.warmly.prediction.DefaultPredictionEngine
-import com.warmly.project.ProjectManagerImpl
-import com.warmly.prompts.PromptManagerImpl
-import com.warmly.runtime.OllamaRuntime
-import com.warmly.skills.SkillLoaderImpl
-import com.warmly.terminal.*
+import com.wakem.config.ConfigServiceImpl
+import com.wakem.core.*
+import com.wakem.prediction.DefaultPredictionEngine
+import com.wakem.project.ProjectManagerImpl
+import com.wakem.prompts.PromptManagerImpl
+import com.wakem.runtime.OllamaRuntime
+import com.wakem.skills.SkillLoaderImpl
+import com.wakem.terminal.*
 import kotlinx.coroutines.runBlocking
 
 fun runInteractiveMode() = runBlocking {
@@ -49,7 +49,7 @@ fun runInteractiveMode() = runBlocking {
                 
                 status = "Ready."
             } else {
-                status = "No active project. Use 'warmly project use <name>'."
+                status = "No active project. Use 'wakem project use <name>'."
             }
         }
 
@@ -98,7 +98,7 @@ fun runInteractiveMode() = runBlocking {
                     }
                 } else {
                     Text("No active project selected.", color = Color.Yellow)
-                    Text("Please run: warmly project use <name>", color = Color(128, 128, 128))
+                    Text("Please run: wakem project use <name>", color = Color(128, 128, 128))
                 }
 
                 Text("") // Spacer

@@ -1,12 +1,12 @@
-package com.warmly.cli.commands
+package com.wakem.cli.commands
 
-import com.warmly.config.ConfigServiceImpl
-import com.warmly.project.ProjectManagerImpl
-import com.warmly.prompts.PromptManagerImpl
+import com.wakem.config.ConfigServiceImpl
+import com.wakem.project.ProjectManagerImpl
+import com.wakem.prompts.PromptManagerImpl
 
 fun handlePromptCommands(args: List<String>) {
     if (args.isEmpty()) {
-        println("Usage: warmly prompt [add|list|delete]")
+        println("Usage: wakem prompt [add|list|delete]")
         return
     }
 
@@ -30,7 +30,7 @@ fun handlePromptCommands(args: List<String>) {
     when (val subCommand = args[0]) {
         "add" -> {
             if (args.size < 2) {
-                println("Usage: warmly prompt add \"your prompt text\"")
+                println("Usage: wakem prompt add \"your prompt text\"")
                 return
             }
             val text = args.drop(1).joinToString(" ")
@@ -48,7 +48,7 @@ fun handlePromptCommands(args: List<String>) {
         }
         "delete" -> {
             if (args.size < 2) {
-                println("Usage: warmly prompt delete <id>")
+                println("Usage: wakem prompt delete <id>")
                 return
             }
             val id = args[1]

@@ -1,23 +1,23 @@
-package com.warmly.cli.commands
+package com.wakem.cli.commands
 
-import com.warmly.config.ConfigServiceImpl
-import com.warmly.core.ProjectContext
-import com.warmly.core.WarmupPlan
-import com.warmly.platform.getPlatform
-import com.warmly.prediction.DefaultPredictionEngine
-import com.warmly.project.ProjectManagerImpl
-import com.warmly.prompts.PromptManagerImpl
-import com.warmly.runtime.OllamaRuntime
-import com.warmly.skills.SkillLoaderImpl
-import com.warmly.warmup.WarmupEvent
-import com.warmly.warmup.WarmupOrchestratorImpl
+import com.wakem.config.ConfigServiceImpl
+import com.wakem.core.ProjectContext
+import com.wakem.core.WarmupPlan
+import com.wakem.platform.getPlatform
+import com.wakem.prediction.DefaultPredictionEngine
+import com.wakem.project.ProjectManagerImpl
+import com.wakem.prompts.PromptManagerImpl
+import com.wakem.runtime.OllamaRuntime
+import com.wakem.skills.SkillLoaderImpl
+import com.wakem.warmup.WarmupEvent
+import com.wakem.warmup.WarmupOrchestratorImpl
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.runBlocking
 import kotlin.time.Duration.Companion.minutes
 
 fun handleDaemonCommand(args: List<String>) {
-    println("Starting Warmly Daemon...")
+    println("Starting Wakem Daemon...")
     println("Use Ctrl+C to stop.")
 
     val platform = getPlatform()

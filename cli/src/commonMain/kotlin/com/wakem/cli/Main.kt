@@ -1,15 +1,15 @@
-package com.warmly.cli
+package com.wakem.cli
 
-import com.warmly.cli.commands.handleProjectCommands
-import com.warmly.cli.commands.handlePromptCommands
-import com.warmly.cli.commands.handlePredictCommand
-import com.warmly.cli.commands.handleWarmCommand
-import com.warmly.cli.commands.handleRuntimeCommands
-import com.warmly.cli.commands.handleSkillCommands
-import com.warmly.cli.commands.handleDaemonCommand
-import com.warmly.cli.commands.handleConfigCommand
-import com.warmly.cli.commands.printHelp
-import com.warmly.core.BuildInfo
+import com.wakem.cli.commands.handleProjectCommands
+import com.wakem.cli.commands.handlePromptCommands
+import com.wakem.cli.commands.handlePredictCommand
+import com.wakem.cli.commands.handleWarmCommand
+import com.wakem.cli.commands.handleRuntimeCommands
+import com.wakem.cli.commands.handleSkillCommands
+import com.wakem.cli.commands.handleDaemonCommand
+import com.wakem.cli.commands.handleConfigCommand
+import com.wakem.cli.commands.printHelp
+import com.wakem.core.BuildInfo
 
 fun main(args: Array<String>) {
     if (args.isEmpty()) {

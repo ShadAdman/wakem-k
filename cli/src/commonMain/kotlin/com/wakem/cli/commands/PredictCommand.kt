@@ -1,11 +1,11 @@
-package com.warmly.cli.commands
+package com.wakem.cli.commands
 
-import com.warmly.config.ConfigServiceImpl
-import com.warmly.core.ProjectContext
-import com.warmly.prediction.DefaultPredictionEngine
-import com.warmly.project.ProjectManagerImpl
-import com.warmly.prompts.PromptManagerImpl
-import com.warmly.skills.SkillLoaderImpl
+import com.wakem.config.ConfigServiceImpl
+import com.wakem.core.ProjectContext
+import com.wakem.prediction.DefaultPredictionEngine
+import com.wakem.project.ProjectManagerImpl
+import com.wakem.prompts.PromptManagerImpl
+import com.wakem.skills.SkillLoaderImpl
 
 fun handlePredictCommand(args: List<String>) {
     val configService = ConfigServiceImpl()

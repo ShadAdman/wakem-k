@@ -1,17 +1,17 @@
-package com.warmly.cli.commands
+package com.wakem.cli.commands
 
-import com.warmly.config.ConfigServiceImpl
-import com.warmly.core.ProjectContext
-import com.warmly.project.ProjectManagerImpl
-import com.warmly.prompts.PromptManagerImpl
-import com.warmly.skills.SkillLoaderImpl
+import com.wakem.config.ConfigServiceImpl
+import com.wakem.core.ProjectContext
+import com.wakem.project.ProjectManagerImpl
+import com.wakem.prompts.PromptManagerImpl
+import com.wakem.skills.SkillLoaderImpl
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 fun handleProjectCommands(args: List<String>) {
     if (args.isEmpty()) {
-        println("Usage: warmly project [create|list|use|delete|config-runtime|config-prediction|context]")
+        println("Usage: wakem project [create|list|use|delete|config-runtime|config-prediction|context]")
         return
     }
 
@@ -23,7 +23,7 @@ fun handleProjectCommands(args: List<String>) {
     when (val subCommand = args[0]) {
         "create" -> {
             if (args.size < 2) {
-                println("Usage: warmly project create <name> [sourcePath]")
+                println("Usage: wakem project create <name> [sourcePath]")
                 return
             }
             val name = args[1]
@@ -44,7 +44,7 @@ fun handleProjectCommands(args: List<String>) {
         }
         "use" -> {
             if (args.size < 2) {
-                println("Usage: warmly project use <name>")
+                println("Usage: wakem project use <name>")
                 return
             }
             val name = args[1]
@@ -59,7 +59,7 @@ fun handleProjectCommands(args: List<String>) {
         }
         "delete" -> {
             if (args.size < 2) {
-                println("Usage: warmly project delete <name>")
+                println("Usage: wakem project delete <name>")
                 return
             }
             val name = args[1]
@@ -82,7 +82,7 @@ fun handleProjectCommands(args: List<String>) {
                 println("Project: ${project.name}")
                 println("Runtime: ${project.runtimeType}")
                 println("Target Models: ${if (project.targetModels.isEmpty()) "None" else project.targetModels.joinToString(", ")}")
-                println("\nUsage: warmly project config-runtime <model1> [model2] ...")
+                println("\nUsage: wakem project config-runtime <model1> [model2] ...")
                 return
             }
             val models = args.drop(1)
@@ -105,7 +105,7 @@ fun handleProjectCommands(args: List<String>) {
             if (args.size < 2) {
                 println("Project: ${project.name}")
                 println("Prediction Enabled: ${project.enablePrediction}")
-                println("\nUsage: warmly project config-prediction <true|false>")
+                println("\nUsage: wakem project config-prediction <true|false>")
                 return
             }
             val enabled = args[1].lowercase() == "true"

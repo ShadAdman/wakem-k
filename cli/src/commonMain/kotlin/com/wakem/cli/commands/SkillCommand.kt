@@ -1,12 +1,12 @@
-package com.warmly.cli.commands
+package com.wakem.cli.commands
 
-import com.warmly.config.ConfigServiceImpl
-import com.warmly.project.ProjectManagerImpl
-import com.warmly.skills.SkillLoaderImpl
+import com.wakem.config.ConfigServiceImpl
+import com.wakem.project.ProjectManagerImpl
+import com.wakem.skills.SkillLoaderImpl
 
 fun handleSkillCommands(args: List<String>) {
     if (args.isEmpty()) {
-        println("Usage: warmly skill [path|list|show]")
+        println("Usage: wakem skill [path|list|show]")
         return
     }
 
@@ -17,7 +17,7 @@ fun handleSkillCommands(args: List<String>) {
     val config = configService.getConfig()
     val projectName = config.activeProjectId
     if (projectName == null) {
-        println("Error: No active project selected. Use 'warmly project use <name>'.")
+        println("Error: No active project selected. Use 'wakem project use <name>'.")
         return
     }
 
@@ -33,9 +33,9 @@ fun handleSkillCommands(args: List<String>) {
                 println("Current explicit skill path: ${project.skillPath ?: "Not set"}")
                 println("Project source path: ${project.sourcePath ?: "Not set"}")
                 if (project.sourcePath != null) {
-                    println("Internal skills checked at: ${project.sourcePath}/.warmly/skills")
+                    println("Internal skills checked at: ${project.sourcePath}/.wakem/skills")
                 }
-                println("\nTo set explicit path: warmly skill path <absolute-path>")
+                println("\nTo set explicit path: wakem skill path <absolute-path>")
                 return
             }
             val newPath = args[1]
@@ -49,7 +49,7 @@ fun handleSkillCommands(args: List<String>) {
                 println("No skills found for project '$projectName'.")
                 println("Paths checked:")
                 project.skillPath?.let { println("- Explicit: $it") }
-                project.sourcePath?.let { println("- Internal: $it/.warmly/skills") }
+                project.sourcePath?.let { println("- Internal: $it/.wakem/skills") }
             } else {
                 println("Skills available for '$projectName':")
                 skills.forEach { println("- ${it.name}") }
@@ -57,7 +57,7 @@ fun handleSkillCommands(args: List<String>) {
         }
         "show" -> {
             if (args.size < 2) {
-                println("Usage: warmly skill show <skill-name>")
+                println("Usage: wakem skill show <skill-name>")
                 return
             }
             val skillName = args[1]

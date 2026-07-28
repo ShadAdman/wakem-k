@@ -1,12 +1,12 @@
-package com.warmly.cli.commands
+package com.wakem.cli.commands
 
-import com.warmly.config.ConfigServiceImpl
-import com.warmly.runtime.OllamaRuntime
+import com.wakem.config.ConfigServiceImpl
+import com.wakem.runtime.OllamaRuntime
 import kotlinx.coroutines.runBlocking
 
 fun handleRuntimeCommands(args: List<String>) {
     if (args.isEmpty()) {
-        println("Usage: warmly runtime [status|models|warmup|config-url]")
+        println("Usage: wakem runtime [status|models|warmup|config-url]")
         return
     }
 
@@ -35,7 +35,7 @@ fun handleRuntimeCommands(args: List<String>) {
         }
         "warmup" -> {
             if (args.size < 2) {
-                println("Usage: warmly runtime warmup <model-name> [keepAlive] [--no-wait]")
+                println("Usage: wakem runtime warmup <model-name> [keepAlive] [--no-wait]")
                 return
             }
             val model = args[1]
@@ -55,7 +55,7 @@ fun handleRuntimeCommands(args: List<String>) {
         "config-url" -> {
             if (args.size < 2) {
                 println("Current Ollama URL: ${config.ollamaUrl}")
-                println("Usage: warmly runtime config-url <url>")
+                println("Usage: wakem runtime config-url <url>")
                 return
             }
             val newUrl = args[1]
