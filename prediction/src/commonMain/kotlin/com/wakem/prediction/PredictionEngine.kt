@@ -1,7 +1,7 @@
-package com.warmly.prediction
+package com.wakem.prediction
 
-import com.warmly.core.ModelPrediction
-import com.warmly.core.ProjectContext
+import com.wakem.core.ModelPrediction
+import com.wakem.core.ProjectContext
 
 interface PredictionEngine {
     fun predictModels(context: ProjectContext): List<ModelPrediction>

@@ -1,7 +1,7 @@
-package com.warmly.prediction
+package com.wakem.prediction
 
-import com.warmly.core.Project
-import com.warmly.core.ProjectContext
+import com.wakem.core.Project
+import com.wakem.core.ProjectContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
