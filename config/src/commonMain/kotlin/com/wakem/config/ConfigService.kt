@@ -1,8 +1,8 @@
-package com.warmly.config
+package com.wakem.config
 
-import com.warmly.core.GlobalConfig
-import com.warmly.platform.getPlatform
-import com.warmly.storage.getStorageService
+import com.wakem.core.GlobalConfig
+import com.wakem.platform.getPlatform
+import com.wakem.storage.getStorageService
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -18,7 +18,7 @@ class ConfigServiceImpl : ConfigService {
         prettyPrint = true 
         ignoreUnknownKeys = true
     }
-    private val configPath = "${platform.warmlyDir}/config.json"
+    private val configPath = "${platform.wakemDir}/config.json"
 
     override fun getConfig(): GlobalConfig {
         val content = storage.load(configPath) ?: return GlobalConfig()
