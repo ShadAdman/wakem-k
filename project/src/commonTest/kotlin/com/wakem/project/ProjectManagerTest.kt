@@ -1,7 +1,7 @@
-package com.warmly.project
+package com.wakem.project
 
-import com.warmly.core.Project
-import com.warmly.storage.getStorageService
+import com.wakem.core.Project
+import com.wakem.storage.getStorageService
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

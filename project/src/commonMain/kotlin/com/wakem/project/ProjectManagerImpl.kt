@@ -1,13 +1,13 @@
-package com.warmly.project
+package com.wakem.project
 
-import com.warmly.core.Project
-import com.warmly.platform.getPlatform
-import com.warmly.storage.getStorageService
+import com.wakem.core.Project
+import com.wakem.platform.getPlatform
+import com.wakem.storage.getStorageService
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 class ProjectManagerImpl(
-    private val projectsDir: String = "${getPlatform().warmlyDir}/projects"
+    private val projectsDir: String = "${getPlatform().wakemDir}/projects"
 ) : ProjectManager {
     private val storage = getStorageService()
     private val json = Json { 

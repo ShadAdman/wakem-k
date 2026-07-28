@@ -1,6 +1,6 @@
-package com.warmly.project
+package com.wakem.project
 
-import com.warmly.core.Project
+import com.wakem.core.Project
 
 interface ProjectManager {
     fun createProject(
