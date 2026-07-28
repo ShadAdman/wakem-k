@@ -1,4 +1,4 @@
-package com.warmly.terminal
+package com.wakem.terminal
 
 import androidx.compose.runtime.Composable
 import com.jakewharton.mosaic.ui.Color
