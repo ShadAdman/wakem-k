@@ -1,7 +1,7 @@
-package com.warmly.prompts
+package com.wakem.prompts
 
-import com.warmly.core.Project
-import com.warmly.core.Prompt
+import com.wakem.core.Project
+import com.wakem.core.Prompt
 
 interface PromptManager {
     fun addPrompt(project: Project, text: String): Prompt

@@ -1,9 +1,9 @@
-package com.warmly.prompts
+package com.wakem.prompts
 
-import com.warmly.core.Project
-import com.warmly.core.Prompt
-import com.warmly.platform.getPlatform
-import com.warmly.storage.getStorageService
+import com.wakem.core.Project
+import com.wakem.core.Prompt
+import com.wakem.platform.getPlatform
+import com.wakem.storage.getStorageService
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlin.random.Random
@@ -14,7 +14,7 @@ class PromptManagerImpl : PromptManager {
     private val json = Json { ignoreUnknownKeys = true }
     
     private fun getPromptsPath(project: Project): String {
-        return "${platform.warmlyDir}/projects/${project.name}/prompts.jsonl"
+        return "${platform.wakemDir}/projects/${project.name}/prompts.jsonl"
     }
 
     override fun addPrompt(project: Project, text: String): Prompt {
