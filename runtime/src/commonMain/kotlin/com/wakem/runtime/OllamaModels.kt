@@ -1,4 +1,4 @@
-package com.warmly.runtime
+package com.wakem.runtime
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement

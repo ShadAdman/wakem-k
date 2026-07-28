@@ -23,26 +23,26 @@ kotlin {
     // Configure executable
     macosArm64 {
         binaries.executable {
-            baseName = "warmly"
-            entryPoint = "com.warmly.cli.main"
+            baseName = "wakem"
+            entryPoint = "com.wakem.cli.main"
         }
     }
     macosX64 {
         binaries.executable {
-            baseName = "warmly"
-            entryPoint = "com.warmly.cli.main"
+            baseName = "wakem"
+            entryPoint = "com.wakem.cli.main"
         }
     }
     linuxX64 {
         binaries.executable {
-            baseName = "warmly"
-            entryPoint = "com.warmly.cli.main"
+            baseName = "wakem"
+            entryPoint = "com.wakem.cli.main"
         }
     }
     mingwX64 {
         binaries.executable {
-            baseName = "warmly"
-            entryPoint = "com.warmly.cli.main"
+            baseName = "wakem"
+            entryPoint = "com.wakem.cli.main"
         }
     }
 }

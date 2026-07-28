@@ -1,8 +1,8 @@
-package com.warmly.runtime
+package com.wakem.runtime
 
-import com.warmly.core.Prompt
-import com.warmly.core.Prediction
-import com.warmly.platform.getPlatform
+import com.wakem.core.Prompt
+import com.wakem.core.Prediction
+import com.wakem.platform.getPlatform
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.plugins.contentnegotiation.*
