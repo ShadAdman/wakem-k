@@ -1,4 +1,4 @@
-package com.warmly.core
+package com.wakem.core
 
 import kotlinx.serialization.Serializable
 

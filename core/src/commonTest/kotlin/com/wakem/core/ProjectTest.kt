@@ -1,4 +1,4 @@
-package com.warmly.core
+package com.wakem.core
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
