@@ -1,4 +1,4 @@
-package com.warmly.platform
+package com.wakem.platform
 
 import kotlinx.cinterop.*
 import platform.posix.*
@@ -7,9 +7,9 @@ import platform.posix.*
 actual fun getPlatform(): Platform = object : Platform {
     override val name: String = "macOS Arm64"
     override val version: String = "N/A"
-    override val warmlyDir: String by lazy {
+    override val wakemDir: String by lazy {
         val home = getenv("HOME")?.toKString() ?: ""
-        "$home/.warmly"
+        "$home/.wakem"
     }
 
     override fun executeCommand(command: String): String? {

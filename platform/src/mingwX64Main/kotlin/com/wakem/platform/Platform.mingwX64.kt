@@ -1,19 +1,20 @@
-package com.warmly.platform
+package com.wakem.platform
 
 import kotlinx.cinterop.*
 import platform.posix.*
 
 @OptIn(ExperimentalForeignApi::class)
 actual fun getPlatform(): Platform = object : Platform {
-    override val name: String = "macOS x64"
+    override val name: String = "Windows x64"
     override val version: String = "N/A"
-    override val warmlyDir: String by lazy {
-        val home = getenv("HOME")?.toKString() ?: ""
-        "$home/.warmly"
+    override val wakemDir: String by lazy {
+        val home = getenv("USERPROFILE")?.toKString() ?: ""
+        "$home\\.wakem"
     }
 
     override fun executeCommand(command: String): String? {
-        val fp = popen(command, "r") ?: return null
+        // Use _popen and _pclose on Windows
+        val fp = _popen(command, "r") ?: return null
         val buffer = ByteArray(1024)
         val result = StringBuilder()
         
@@ -23,7 +24,7 @@ actual fun getPlatform(): Platform = object : Platform {
                 result.append(line.toKString())
             }
         } finally {
-            pclose(fp)
+            _pclose(fp)
         }
         return result.toString()
     }
