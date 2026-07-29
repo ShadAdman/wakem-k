@@ -1,85 +1,111 @@
-# Wakem
+<h1 align="center">wakem</h1>
 
-Wakem is a CLI tool for predictive AI warmup, built with Kotlin Multiplatform.
+<p align="center">
+  <video src="wakem.mp4" width="800" autoplay loop muted></video>
+</p>
+<p align="center"><i>(Demo video - optimized for 2x playback speed internally)</i></p>
 
-## Core Philosophy: The "Wakeup" Engine
+<p align="center">
+  <b>The official wakem in Kotlin/Native</b>
+</p>
 
-Wakem is designed to prime and "wake up" your local AI model (e.g., Ollama) *before* you start working. By the time you open your IDE, the model is already in VRAM and has been "briefed" on your project's structure and goals.
+---
 
-## Features
+## What is Wakem?
 
-- **Project Management**: Organize your AI warmup tasks into projects. Stored in `~/.wakem/`.
-- **Skill Loading**: Import domain-specific skills from Markdown files or auto-discover them in `<sourcePath>/.wakem/skills`.
-- **Ollama Integration**: Automatic connectivity to your local Ollama instance with CLI fallback.
-- **Initial Prediction**: Rule-based engine to predict which models to warm up based on your project context.
-- **Background Daemon**: Automatic periodic warmup to keep your models ready.
-- **Interactive Dashboard**: Rich terminal UI powered by Mosaic.
+**Wakem** is a specialized CLI infrastructure tool designed for **Predictive AI Warmup**. 
 
-## Getting Started
+If you use local AI models (like Ollama, Llama.cpp, or LocalAI), you've likely experienced the "cold start" problem: the first time you ask a question, you wait several seconds for the model to load into VRAM and process the initial context. 
 
-### Installation
+**Wakem eliminates this wait.** It acts as a bridge between your intent to work and your AI's readiness. By the time you start your IDE or terminal, Wakem has already:
+1. Predicted which model you'll need.
+2. Loaded that model into VRAM.
+3. Primed it with your project's files, skills (Markdown files), and your specified prompts.
 
-#### macOS / Linux
-```bash
-# 1. Build the project
-./gradlew :cli:linkDebugExecutableLinuxX64 # Or your platform equivalent
+### What Wakem is NOT
+*   **NOT a Generative AI:** Wakem does not generate text, code, or images. It doesn't have its own "brain."
+*   **NOT a Chatbot:** While it handles prompts, it doesn't "talk" to you. It talks to your AI backend to prepare it for you.
+*   **Purely Infrastructure:** It is a DIY tool for managing your local inference environment efficiently.
 
-# 2. Run the installer
-./install.sh
-```
+---
 
-#### Windows
-```powershell
-# 1. Build the project
-./gradlew :cli:linkDebugExecutableMingwX64
+## How it Works
 
-# 2. Run the installer
-.\install.ps1
-```
+Wakem operates on a **Context -> Predict -> Prime -> Warm** cycle:
 
-Once installed, you can run `wakem` from any directory.
+1.  **Context Analysis**: When you "use" a project, Wakem scans the directory for structure and markers.
+2.  **Skill Discovery**: It identifies skills by scanning for all Markdown (`.md`) files within your specified project directory.
+3.  **Prediction Engine**: Using internal rules, it determines which of your installed models is best suited for the current project.
+4.  **Priming**: It sends your predefined prompts and project context to the model, ensuring it understands your requirements before you even start working.
+5.  **Warmup**: It maintains a connection to your backend (like Ollama) to ensure the model stays active in memory according to your `keep_alive` settings.
 
-### Quick Start
+---
 
-```bash
-# 1. Create a project
-wakem project create my-app /path/to/my-app
+## Wakem Commands
 
-# 2. Use the project
-wakem project use my-app
+The CLI is organized into logical groups to manage every aspect of the warmup process.
 
-# 3. Add a warmup prompt
-wakem prompt add "Review my current project structure and be prepared for development."
+### `wakem project`
+Manage your development environments.
+*   `create <name> <path>`: Link a local directory to a Wakem project.
+*   `use <name>`: Switch the active project.
+*   `list`: See all managed projects.
+*   `config-runtime`: Specify which models are preferred for this specific project.
 
-# 4. Trigger a manual warmup
-wakem warm
+### `wakem prompt`
+Manage the "briefing" text sent to models during warmup.
+*   `add "text"`: Add a new warmup instruction.
+*   `list`: Review current prompts.
+*   `delete <id>`: Remove old prompts.
 
-# 5. Launch the interactive dashboard
-wakem
-```
+### `wakem warm`
+The core action. Manually triggers the prediction and loading of models for the current project. Use this just before you start a task.
 
-## Advanced Usage
+### `wakem runtime`
+Control your AI backend (default is Ollama).
+*   `status`: Check if the backend is reachable.
+*   `models`: List all models available for warming.
+*   `config-url`: Set a custom API endpoint (e.g., a remote GPU server).
 
-### Runtime Configuration
-- Check status: `wakem runtime status`
-- List models: `wakem runtime models`
-- Set custom URL: `wakem runtime config-url http://localhost:11434`
+### `wakem daemon`
+The "Set it and Forget it" mode. Starts a background process that periodically checks your active project and ensures the models are warmed up without manual intervention.
 
-### Background Daemon
-- Start daemon: `wakem daemon`
-- Configure daemon: `wakem config daemon-interval 10`
+---
 
-## Development
+## Installation & Setup (Kotlin/Native)
+
+This version is built using **Kotlin Multiplatform**, producing high-performance native binaries for each platform.
 
 ### Prerequisites
-- JDK 21+
-- Native toolchain (Xcode for macOS, GCC for Linux, etc.)
+*   **JDK 21+** (for building)
+*   **Native Toolchain**:
+    *   **macOS**: Xcode Command Line Tools
+    *   **Linux**: GCC and necessary headers
+    *   **Windows**: MSVC or MinGW
 
-### Running Tests
-```bash
-./gradlew :core:linuxX64Test :prediction:linuxX64Test :warmup:linuxX64Test :project:linuxX64Test
-```
+### Download & Build
+
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/ShadAdman/wakem-k.git
+    cd wakem-k
+    ```
+
+2.  **Compile for your platform**:
+    *   **macOS (ARM64)**: `./gradlew :cli:linkReleaseExecutableMacosArm64`
+    *   **Linux (X64)**: `./gradlew :cli:linkReleaseExecutableLinuxX64`
+    *   **Windows (X64)**: `./gradlew :cli:linkReleaseExecutableMingwX64`
+
+3.  **Install**:
+    Run the provided install script to add `wakem` to your PATH:
+    *   **Unix**: `./install.sh`
+    *   **Windows**: `.\install.ps1`
+
+---
 
 ## Project Structure
-
-Refer to [wakem.md](wakem.md) for a detailed breakdown of the internal architecture and [roadmap.md](roadmap.md) for the implementation journey.
+- `cli`: The terminal user interface (powered by Mosaic) and command handling.
+- `core`: Shared logic for project management and configuration.
+- `prediction`: The engine that matches projects to the best AI models.
+- `runtime`: Integration layer for backends like Ollama.
+- `skills`: Logic for loading and parsing domain-specific AI instructions.
