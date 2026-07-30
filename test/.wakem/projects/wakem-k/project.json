@@ -1,0 +1,10 @@
+{
+  "id": "wakem-k",
+  "name": "wakem-k",
+  "description": "wakem-k source for testing",
+  "sourcePath": "/home/shad/wakem/wakem-ai/wakem-k",
+  "runtimeType": "Ollama",
+  "targetModels": ["gemma4"],
+  "enablePrediction": false,
+  "lastWarmupTimestamp": 0
+}
