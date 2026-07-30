@@ -4,7 +4,7 @@ Welcome to the Wakem project! We're excited to have you here.
 
 ## The Vision: Why multiple languages?
 
-Wakem is a specialized CLI infrastructure tool designed for **Predictive AI Warmup**. Our goal is to make local AI development as seamless as possible. To achieve this, we want to build a robust ecosystem that is accessible to as many engineers as possible.
+Our goal is to make local AI development as seamless as possible. To achieve this, we want to build a robust ecosystem that is accessible to as many engineers as possible.
 
 We provide four official implementations:
 - **[Kotlin/Native](https://github.com/ShadAdman/wakem-k)**
