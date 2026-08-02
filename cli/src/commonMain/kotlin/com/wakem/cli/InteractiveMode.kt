@@ -125,7 +125,9 @@ fun runInteractiveMode() = runBlocking {
             }
         }
         
-        // Keep the UI alive by suspending until cancelled
-        suspendCancellableCoroutine<Unit> {}
+        LaunchedEffect(Unit) {
+            // Keep the UI alive by suspending until cancelled
+            awaitCancellation()
+        }
     }
 }
