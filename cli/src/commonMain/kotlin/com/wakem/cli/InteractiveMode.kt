@@ -13,7 +13,8 @@ import com.wakem.prompts.PromptManagerImpl
 import com.wakem.runtime.OllamaRuntime
 import com.wakem.skills.SkillLoaderImpl
 import com.wakem.terminal.*
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collect
 
 fun runInteractiveMode() = runBlocking {
     val configService = ConfigServiceImpl()
@@ -28,24 +29,25 @@ fun runInteractiveMode() = runBlocking {
         var predictions by remember { mutableStateOf<List<ModelPrediction>>(emptyList()) }
         var skillCount by remember { mutableIntStateOf(0) }
         var promptCount by remember { mutableIntStateOf(0) }
+        var project by remember { mutableStateOf<Project?>(null) }
 
-        val config = configService.getConfig()
-        val project = config.activeProjectId?.let { projectManager.getProject(it) }
-        val runtime = OllamaRuntime(config.ollamaUrl)
-
-        LaunchedEffect(project) {
+        LaunchedEffect(Unit) {
+            val config = configService.getConfig()
+            project = config.activeProjectId?.let { projectManager.getProject(it) }
+            val runtime = OllamaRuntime(config.ollamaUrl)
+            
             if (project != null) {
                 status = "Checking runtime..."
                 isHealthy = runtime.checkHealth()
                 
                 status = "Loading context..."
-                val skills = skillLoader.listSkills(project)
-                val prompts = promptManager.listPrompts(project)
+                val skills = skillLoader.listSkills(project!!)
+                val prompts = promptManager.listPrompts(project!!)
                 skillCount = skills.size
                 promptCount = prompts.size
                 
                 status = "Running prediction..."
-                predictions = predictionEngine.predictModels(ProjectContext(project, skills, prompts))
+                predictions = predictionEngine.predictModels(ProjectContext(project!!, skills, prompts))
                 
                 status = "Ready."
             } else {
@@ -55,10 +57,19 @@ fun runInteractiveMode() = runBlocking {
 
         Box(
             modifier = Modifier.onKeyEvent { event ->
-                if (event.key == "q" || event.key == "Q") {
-                    println("Quitting...")
-                    // Current Mosaic 0.18.0 doesn't have an easy "quit" from within Composable
-                    // but we can signal termination here.
+                when (event.key) {
+                    "q", "Q" -> {
+                        this@runBlocking.cancel()
+                    }
+                    "w", "W" -> {
+                        status = "Warm started."
+                    }
+                    "p", "P" -> {
+                        status = "Refreshing prompts..."
+                    }
+                    "s", "S" -> {
+                        status = "Refreshing skills..."
+                    }
                 }
                 true
             }
@@ -68,15 +79,15 @@ fun runInteractiveMode() = runBlocking {
                 Text("") // Spacer
 
                 if (project != null) {
-                    InfoRow("Project", project.name)
+                    InfoRow("Project", project!!.name)
                     InfoRow(
                         label = "Runtime", 
-                        value = "${project.runtimeType} ● ${if (isHealthy) "Connected" else "Disconnected"}",
+                        value = "${project!!.runtimeType} ● ${if (isHealthy) "Connected" else "Disconnected"}",
                         color = if (isHealthy) Color.Green else Color.Red
                     )
                     
-                    if (project.targetModels.isNotEmpty()) {
-                        InfoRow("Target Models", project.targetModels.joinToString(", "))
+                    if (project!!.targetModels.isNotEmpty()) {
+                        InfoRow("Target Models", project!!.targetModels.joinToString(", "))
                     }
                     
                     Text("") // Spacer
@@ -113,5 +124,8 @@ fun runInteractiveMode() = runBlocking {
                 ))
             }
         }
+        
+        // Keep the UI alive by suspending until cancelled
+        suspendCancellableCoroutine<Unit> {}
     }
 }

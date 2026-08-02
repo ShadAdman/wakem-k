@@ -1,2 +1,13 @@
 #!/bin/bash
-HOME=$(pwd) ../build/bin/native/debugExecutable/wakem.kexe "$@"
+# Find the native binary in build artifacts
+BINARY=$(find ../cli/build/bin/native -name "*.kexe" 2>/dev/null | head -n 1)
+if [ -z "$BINARY" ]; then
+    BINARY=$(find ../cli/build/bin/linuxX64 -name "*.kexe" 2>/dev/null | head -n 1)
+fi
+
+if [ -z "$BINARY" ]; then
+    echo "Error: wakem binary not found. Please run ./gradlew linkReleaseExecutableLinuxX64 in wakem-k directory."
+    exit 1
+fi
+
+HOME=$(pwd) "$BINARY" "$@"
