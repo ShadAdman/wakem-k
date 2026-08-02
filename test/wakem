@@ -1,0 +1,2 @@
+#!/bin/bash
+HOME=$(pwd) ../build/bin/native/debugExecutable/wakem.kexe "$@"
