@@ -36,6 +36,17 @@ fun handleWarmCommand(args: List<String>) {
     val runtime = OllamaRuntime(config.ollamaUrl)
     val orchestrator = WarmupOrchestratorImpl(runtime)
 
+    // Check if models are installed
+    val missingModels = runBlocking {
+        val installedModels = runtime.listModels()
+        project.targetModels.filter { it !in installedModels }
+    }
+    
+    if (missingModels.isNotEmpty()) {
+        println("Error: The following configured models are not installed in this system: ${missingModels.joinToString(", ")}")
+        return
+    }
+
     // 1. Build Context
     val skills = skillLoader.listSkills(project)
     val prompts = promptManager.listPrompts(project)

@@ -40,6 +40,15 @@ fun runInteractiveMode() = runBlocking {
                 status = "Checking runtime..."
                 isHealthy = runtime.checkHealth()
                 
+                var errorMsg: String? = null
+                if (isHealthy) {
+                    val installedModels = runtime.listModels()
+                    val missingModels = project!!.targetModels.filter { it !in installedModels }
+                    if (missingModels.isNotEmpty()) {
+                        errorMsg = "Error: Models not installed: ${missingModels.joinToString(", ")}"
+                    }
+                }
+
                 status = "Loading context..."
                 val skills = skillLoader.listSkills(project!!)
                 val prompts = promptManager.listPrompts(project!!)
@@ -49,7 +58,7 @@ fun runInteractiveMode() = runBlocking {
                 status = "Running prediction..."
                 predictions = predictionEngine.predictModels(ProjectContext(project!!, skills, prompts))
                 
-                status = "Ready."
+                status = errorMsg ?: "Ready."
             } else {
                 status = "No active project. Use 'wakem project use <name>'."
             }
