@@ -77,7 +77,27 @@ fun runInteractiveMode() = runBlocking {
                         this@runBlocking.cancel()
                     }
                     "w", "W" -> {
-                        status = "Warm started."
+                        if (project != null) {
+                            val scope = CoroutineScope(Dispatchers.Default)
+                            scope.launch {
+                                status = "Checking models..."
+                                val runtime = OllamaRuntime(configService.getConfig().ollamaUrl)
+                                val installedModels = runtime.listModels()
+                                val missingModels = project!!.targetModels.filter { target ->
+                                    val targetLower = target.lowercase()
+                                    !installedModels.any { installed ->
+                                        val installedLower = installed.lowercase()
+                                        installedLower == targetLower || installedLower == "$targetLower:latest"
+                                    }
+                                }
+                                
+                                if (missingModels.isNotEmpty()) {
+                                    status = "Error: Models not installed: ${missingModels.joinToString(", ")}"
+                                } else {
+                                    status = "Warm started."
+                                }
+                            }
+                        }
                     }
                     "p", "P" -> {
                         status = "Refreshing prompts..."
