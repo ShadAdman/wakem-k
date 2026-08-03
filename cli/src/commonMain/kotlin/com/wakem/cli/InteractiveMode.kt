@@ -16,12 +16,19 @@ import com.wakem.terminal.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collect
 
+enum class InteractiveView {
+    Dashboard,
+    Prompts,
+    Skills
+}
+
 fun runInteractiveMode() = runBlocking {
     val configService = ConfigServiceImpl()
     val projectManager = ProjectManagerImpl()
     val skillLoader = SkillLoaderImpl()
     val promptManager = PromptManagerImpl()
     val predictionEngine = DefaultPredictionEngine()
+    val quit = CompletableDeferred<Unit>()
 
     runMosaic {
         var status by remember { mutableStateOf("Ready.") }
@@ -30,6 +37,9 @@ fun runInteractiveMode() = runBlocking {
         var skillCount by remember { mutableIntStateOf(0) }
         var promptCount by remember { mutableIntStateOf(0) }
         var project by remember { mutableStateOf<Project?>(null) }
+        var currentView by remember { mutableStateOf(InteractiveView.Dashboard) }
+        var promptsList by remember { mutableStateOf<List<Prompt>>(emptyList()) }
+        var skillsList by remember { mutableStateOf<List<Skill>>(emptyList()) }
 
         LaunchedEffect(Unit) {
             val config = configService.getConfig()
@@ -58,6 +68,8 @@ fun runInteractiveMode() = runBlocking {
                 status = "Loading context..."
                 val skills = skillLoader.listSkills(project!!)
                 val prompts = promptManager.listPrompts(project!!)
+                skillsList = skills
+                promptsList = prompts
                 skillCount = skills.size
                 promptCount = prompts.size
                 
@@ -74,10 +86,14 @@ fun runInteractiveMode() = runBlocking {
             modifier = Modifier.onKeyEvent { event ->
                 when (event.key) {
                     "q", "Q" -> {
-                        this@runBlocking.cancel()
+                        quit.complete(Unit)
+                    }
+                    "Escape" -> {
+                        currentView = InteractiveView.Dashboard
+                        status = "Ready."
                     }
                     "w", "W" -> {
-                        if (project != null) {
+                        if (currentView == InteractiveView.Dashboard && project != null) {
                             val scope = CoroutineScope(Dispatchers.Default)
                             scope.launch {
                                 status = "Checking models..."
@@ -100,10 +116,16 @@ fun runInteractiveMode() = runBlocking {
                         }
                     }
                     "p", "P" -> {
-                        status = "Refreshing prompts..."
+                        if (currentView == InteractiveView.Dashboard && project != null) {
+                            currentView = InteractiveView.Prompts
+                            status = "Viewing prompts. ESC to back."
+                        }
                     }
                     "s", "S" -> {
-                        status = "Refreshing skills..."
+                        if (currentView == InteractiveView.Dashboard && project != null) {
+                            currentView = InteractiveView.Skills
+                            status = "Viewing skills. ESC to back."
+                        }
                     }
                 }
                 true
@@ -113,56 +135,82 @@ fun runInteractiveMode() = runBlocking {
                 Header(BuildInfo.APP_NAME, BuildInfo.VERSION)
                 Text("") // Spacer
 
-                if (project != null) {
-                    InfoRow("Project", project!!.name)
-                    InfoRow(
-                        label = "Runtime", 
-                        value = "${project!!.runtimeType} ● ${if (isHealthy) "Connected" else "Disconnected"}",
-                        color = if (isHealthy) Color.Green else Color.Red
-                    )
-                    
-                    if (project!!.targetModels.isNotEmpty()) {
-                        InfoRow("Target Models", project!!.targetModels.joinToString(", "))
-                    }
-                    
-                    Text("") // Spacer
-                    Text("Prediction", textStyle = TextStyle.Bold)
-                    if (predictions.isEmpty()) {
-                        Text("  No models predicted.")
-                    } else {
-                        predictions.forEach { 
-                            Text("  ● ${it.modelName} (${(it.confidence * 100).toInt()}%)", color = Color.Cyan)
-                            Text("    Rationale: ${it.rationale}", color = Color(128, 128, 128))
+                when (currentView) {
+                    InteractiveView.Dashboard -> {
+                        if (project != null) {
+                            InfoRow("Project", project!!.name)
+                            InfoRow(
+                                label = "Runtime", 
+                                value = "${project!!.runtimeType} ● ${if (isHealthy) "Connected" else "Disconnected"}",
+                                color = if (isHealthy) Color.Green else Color.Red
+                            )
+                            
+                            if (project!!.targetModels.isNotEmpty()) {
+                                InfoRow("Target Models", project!!.targetModels.joinToString(", "))
+                            }
+                            
+                            Text("") // Spacer
+                            Text("Prediction", textStyle = TextStyle.Bold)
+                            if (predictions.isEmpty()) {
+                                Text("  No models predicted.")
+                            } else {
+                                predictions.forEach { 
+                                    Text("  ● ${it.modelName} (${(it.confidence * 100).toInt()}%)", color = Color.Cyan)
+                                    Text("    Rationale: ${it.rationale}", color = Color(128, 128, 128))
+                                }
+                            }
+
+                            Text("") // Spacer
+                            Row {
+                                InfoRow("Recent prompts", promptCount.toString())
+                                Text("   ")
+                                InfoRow("Skills loaded", skillCount.toString())
+                            }
+                        } else {
+                            Text("No active project selected.", color = Color.Yellow)
+                            Text("Please run: wakem project use <name>", color = Color(128, 128, 128))
                         }
                     }
-
-                    Text("") // Spacer
-                    Row {
-                        InfoRow("Recent prompts", promptCount.toString())
-                        Text("   ")
-                        InfoRow("Skills loaded", skillCount.toString())
+                    InteractiveView.Prompts -> {
+                        Text("Prompts", textStyle = TextStyle.Bold)
+                        if (promptsList.isEmpty()) {
+                            Text("  No prompts found.")
+                        } else {
+                            promptsList.forEach { 
+                                Text("  [${it.id}] ${it.text}")
+                            }
+                        }
                     }
-                } else {
-                    Text("No active project selected.", color = Color.Yellow)
-                    Text("Please run: wakem project use <name>", color = Color(128, 128, 128))
+                    InteractiveView.Skills -> {
+                        Text("Skills", textStyle = TextStyle.Bold)
+                        if (skillsList.isEmpty()) {
+                            Text("  No skills found.")
+                        } else {
+                            skillsList.forEach { 
+                                Text("  - ${it.name}")
+                            }
+                        }
+                    }
                 }
 
                 Text("") // Spacer
                 StatusLine(status, if (status == "Ready.") Color.Green else Color.Unspecified)
                 
                 Text("") // Spacer
-                MenuHint(listOf(
-                    "W" to "Warm model",
-                    "P" to "Prompts",
-                    "S" to "Skills",
-                    "Q" to "Quit"
-                ))
+                val hints = mutableListOf("Q" to "Quit")
+                if (currentView != InteractiveView.Dashboard) {
+                    hints.add("ESC" to "Back")
+                } else {
+                    hints.add("W" to "Warm model")
+                    hints.add("P" to "Prompts")
+                    hints.add("S" to "Skills")
+                }
+                MenuHint(hints)
             }
         }
         
         LaunchedEffect(Unit) {
-            // Keep the UI alive by suspending until cancelled
-            awaitCancellation()
+            quit.await()
         }
     }
 }
