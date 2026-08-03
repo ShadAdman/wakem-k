@@ -6,6 +6,7 @@ import com.wakem.platform.getPlatform
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.client.plugins.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
@@ -27,6 +28,9 @@ class OllamaRuntime(private val baseUrl: String) : AIRuntime {
                 ignoreUnknownKeys = true 
             })
         }
+        install(HttpTimeout) {
+            requestTimeoutMillis = 2000
+        }
     }
 
     override suspend fun checkHealth(): Boolean {
@@ -43,25 +47,30 @@ class OllamaRuntime(private val baseUrl: String) : AIRuntime {
     }
 
     override suspend fun listModels(): List<String> {
-        // Try HTTP first
+        var models = emptyList<String>()
+        // 1. Try HTTP first
         try {
             val response = client.get("$baseUrl/api/tags")
             if (response.status == HttpStatusCode.OK) {
                 val tags: OllamaTags = response.body()
-                return tags.models.map { it.name }
+                models = tags.models.map { it.name }
             }
         } catch (e: Exception) {
             // Fallback to CLI
+        }
+
+        // 2. Try CLI if HTTP failed or returned nothing
+        if (models.isEmpty()) {
             val result = platform.executeCommand("ollama list")
             if (result != null) {
                 // Parse ollama list output (skip header, take first column)
-                return result.lines()
+                models = result.lines()
                     .drop(1)
                     .filter { it.isNotBlank() }
-                    .map { it.split(" ").first() }
+                    .map { it.split(Regex("\\s+")).first() }
             }
         }
-        return emptyList()
+        return models
     }
 
     override suspend fun warmup(model: String, keepAlive: String, wait: Boolean): Boolean {

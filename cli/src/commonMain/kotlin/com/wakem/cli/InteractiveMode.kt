@@ -43,7 +43,13 @@ fun runInteractiveMode() = runBlocking {
                 var errorMsg: String? = null
                 if (isHealthy) {
                     val installedModels = runtime.listModels()
-                    val missingModels = project!!.targetModels.filter { it !in installedModels }
+                    val missingModels = project!!.targetModels.filter { target ->
+                        val targetLower = target.lowercase()
+                        !installedModels.any { installed ->
+                            val installedLower = installed.lowercase()
+                            installedLower == targetLower || installedLower == "$targetLower:latest"
+                        }
+                    }
                     if (missingModels.isNotEmpty()) {
                         errorMsg = "Error: Models not installed: ${missingModels.joinToString(", ")}"
                     }

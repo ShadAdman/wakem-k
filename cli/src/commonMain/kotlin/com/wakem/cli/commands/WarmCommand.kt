@@ -39,7 +39,13 @@ fun handleWarmCommand(args: List<String>) {
     // Check if models are installed
     val missingModels = runBlocking {
         val installedModels = runtime.listModels()
-        project.targetModels.filter { it !in installedModels }
+        project.targetModels.filter { target ->
+            val targetLower = target.lowercase()
+            !installedModels.any { installed ->
+                val installedLower = installed.lowercase()
+                installedLower == targetLower || installedLower == "$targetLower:latest"
+            }
+        }
     }
     
     if (missingModels.isNotEmpty()) {
