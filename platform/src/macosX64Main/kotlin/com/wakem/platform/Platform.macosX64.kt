@@ -31,4 +31,6 @@ actual fun getPlatform(): Platform = object : Platform {
     override fun getCurrentTimeMillis(): Long {
         return time(null) * 1000L
     }
+
+    override val resourceChecker: SystemResourceChecker = DummyResourceChecker()
 }

@@ -12,8 +12,10 @@ fun handleConfigCommand(args: List<String>) {
         println("- Ollama URL: ${config.ollamaUrl}")
         println("- Daemon Interval: ${config.daemonIntervalMinutes} minutes")
         println("- Warmup Cooldown: ${config.warmupCooldownMinutes} minutes")
+        println("- Max CPU Load: ${config.resourceLimits.maxCpuLoadPercent}%")
+        println("- Min Available Memory: ${config.resourceLimits.minAvailableMemoryMb} MB")
         println("\nUsage: wakem config <key> <value>")
-        println("Keys: daemon-interval, warmup-cooldown")
+        println("Keys: daemon-interval, warmup-cooldown, max-cpu, min-mem")
         return
     }
 
@@ -28,6 +30,8 @@ fun handleConfigCommand(args: List<String>) {
     val updatedConfig = when (key) {
         "daemon-interval" -> config.copy(daemonIntervalMinutes = value.toIntOrNull() ?: config.daemonIntervalMinutes)
         "warmup-cooldown" -> config.copy(warmupCooldownMinutes = value.toIntOrNull() ?: config.warmupCooldownMinutes)
+        "max-cpu" -> config.copy(resourceLimits = config.resourceLimits.copy(maxCpuLoadPercent = value.toIntOrNull() ?: config.resourceLimits.maxCpuLoadPercent))
+        "min-mem" -> config.copy(resourceLimits = config.resourceLimits.copy(minAvailableMemoryMb = value.toIntOrNull() ?: config.resourceLimits.minAvailableMemoryMb))
         else -> {
             println("Unknown config key: $key")
             return

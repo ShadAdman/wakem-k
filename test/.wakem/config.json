@@ -3,5 +3,11 @@
   "ollamaUrl": "http://localhost:11434",
   "daemonIntervalMinutes": 5,
   "warmupCooldownMinutes": 30,
+  "resourceLimits": {
+    "maxCpuLoadPercent": 80,
+    "minAvailableMemoryMb": 2048,
+    "allowGpuUsage": true,
+    "maxAdditionalMemoryMb": 4096
+  },
   "settings": {}
 }
