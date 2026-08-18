@@ -1,5 +1,6 @@
 package com.wakem.cli
 
+import com.wakem.cli.commands.handleResourcesCommand
 import com.wakem.cli.commands.handleProjectCommands
 import com.wakem.cli.commands.handlePromptCommands
 import com.wakem.cli.commands.handlePredictCommand
@@ -21,6 +22,7 @@ fun main(args: Array<String>) {
 
 private fun handleArguments(args: Array<String>) {
     when (val command = args[0]) {
+        "resources" -> handleResourcesCommand()
         "project" -> handleProjectCommands(args.drop(1))
         "skill" -> handleSkillCommands(args.drop(1))
         "prompt" -> handlePromptCommands(args.drop(1))

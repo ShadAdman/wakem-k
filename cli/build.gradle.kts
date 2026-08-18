@@ -16,6 +16,8 @@ kotlin {
             implementation(project(":warmup"))
             implementation(project(":project"))
             implementation(project(":config"))
+            implementation(project(":runtime"))
+            implementation(project(":platform"))
             implementation(libs.kotlinx.coroutines.core)
         }
     }

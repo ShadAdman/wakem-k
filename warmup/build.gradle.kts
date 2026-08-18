@@ -15,6 +15,7 @@ kotlin {
             implementation(project(":runtime"))
             implementation(project(":skills"))
             implementation(project(":prompts"))
+            implementation(project(":platform"))
             implementation(libs.kotlinx.coroutines.core)
         }
         commonTest.dependencies {

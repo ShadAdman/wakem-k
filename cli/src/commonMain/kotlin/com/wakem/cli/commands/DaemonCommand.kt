@@ -61,16 +61,28 @@ fun handleDaemonCommand(args: List<String>) {
                                 primingPrompts = prompts.map { it.text }
                             )
 
-                            orchestrator.execute(plan).collect { event ->
+                            val limits = project.resourceLimits ?: config.resourceLimits
+                            var warmupSuccess = true
+
+                            orchestrator.execute(plan, limits, false).collect { event ->
                                 when (event) {
                                     is WarmupEvent.ModelLoaded -> println("  [OK] Model '${event.model}' loaded.")
-                                    is WarmupEvent.Error -> println("  [ERROR] ${event.message}")
+                                    is WarmupEvent.Error -> {
+                                        println("  [ERROR] ${event.message}")
+                                        warmupSuccess = false
+                                    }
+                                    is WarmupEvent.Deferred -> {
+                                        println("  [DEFERRED] System resources low: ${event.reason}")
+                                        warmupSuccess = false
+                                    }
                                     else -> {}
                                 }
                             }
                             
-                            // Update last warmup time
-                            projectManager.updateProject(project.copy(lastWarmupTimestamp = currentTime))
+                            // Update last warmup time only if it wasn't deferred or failed
+                            if (warmupSuccess) {
+                                projectManager.updateProject(project.copy(lastWarmupTimestamp = currentTime))
+                            }
                         }
                     } else {
                         val minutesLeft = ((cooldownMillis - timeSinceLastWarmup) / (60 * 1000)).toInt()

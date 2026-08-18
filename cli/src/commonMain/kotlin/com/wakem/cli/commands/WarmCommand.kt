@@ -14,6 +14,9 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.runBlocking
 
 fun handleWarmCommand(args: List<String>) {
+    val force = args.contains("--force")
+    val allowHighMemory = args.contains("--allow-high-memory")
+    
     val configService = ConfigServiceImpl()
     val projectManager = ProjectManagerImpl()
     val skillLoader = SkillLoaderImpl()
@@ -79,16 +82,26 @@ fun handleWarmCommand(args: List<String>) {
         primingPrompts = primingPrompts
     )
 
+    // Merge resource limits: project limits override global limits if present
+    var limits = project.resourceLimits ?: config.resourceLimits
+    if (allowHighMemory) {
+        limits = limits.copy(minAvailableMemoryMb = 0)
+    }
+
     // 4. Execute Plan
     println("Starting warmup for project '${project.name}'...")
     runBlocking {
-        orchestrator.execute(plan).collect { event ->
+        orchestrator.execute(plan, limits, force).collect { event ->
             when (event) {
                 is WarmupEvent.ModelLoading -> println("-> Loading model: ${event.model}...")
                 is WarmupEvent.ModelLoaded -> println("   [OK] Model '${event.model}' is in memory.")
                 is WarmupEvent.PrimingPrompt -> println("-> Priming with: \"${event.prompt.take(40)}...\"")
                 is WarmupEvent.PromptCompleted -> println("   [OK] Priming successful.")
                 is WarmupEvent.Error -> println("   [ERROR] ${event.message}")
+                is WarmupEvent.Deferred -> {
+                    println("\n   [WARNING] Warmup DEFERRED: ${event.reason}")
+                    println("   Use --force to override or adjust limits in config.")
+                }
                 WarmupEvent.Completed -> println("\nWarmup COMPLETED for project '${project.name}'.")
             }
         }

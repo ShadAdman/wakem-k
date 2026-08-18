@@ -17,6 +17,7 @@ data class Project(
     val runtimeType: RuntimeType = RuntimeType.OLLAMA,
     val targetModels: List<String> = emptyList(),
     val enablePrediction: Boolean = false,
+    val resourceLimits: ResourceLimits? = null,
     val lastWarmupTimestamp: Long = 0L
 )
 
